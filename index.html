@@ -208,7 +208,7 @@ body.neon .back-markets{background:#31004f;color:#ffe9a0;border-color:#d9a7ff}
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import{getFirestore,collection,getDocs,query,where,addDoc,doc,getDoc,updateDoc,increment,orderBy,onSnapshot}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyArcNXKDcGlu-oam7jeA0T2dqus0x4U2m0",authDomain:"guruji-guessing-zone-27b20.firebaseapp.com",projectId:"guruji-guessing-zone-27b20",storageBucket:"guruji-guessing-zone-27b20.firebasestorage.app",messagingSenderId:"702342355462",appId:"1:702342355462:web:6d6f85b479a0a0d4eb4187"};
+const firebaseConfig={apiKey:"AIzaSyAbcqDGVVJEtDJbQrw9WoEMEDlqAYIMaE4",authDomain:"guruji-guessing-zone-71fff.firebaseapp.com",projectId:"guruji-guessing-zone-71fff",storageBucket:"guruji-guessing-zone-71fff.firebasestorage.app",messagingSenderId:"375876470885",appId:"1:375876470885:web:a8a8e38e93e5522cb75e8c"};
 const db=getFirestore(initializeApp(firebaseConfig));const $=id=>document.getElementById(id);let toastTimer;
 
 function updateSiteClock(){const now=new Date();const time=new Intl.DateTimeFormat("hi-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now);const date=new Intl.DateTimeFormat("hi-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short"}).format(now);$("siteClock").textContent="🕒 "+time+" • "+date}
