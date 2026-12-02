@@ -207,7 +207,113 @@ body.neon .back-markets{background:#31004f;color:#ffe9a0;border-color:#d9a7ff}
 .ad img{max-height:360px;object-fit:contain;background:#fff;border:1px solid #eee3c9;padding:4px}
 @media(max-width:380px){.brand-line .brand{font-size:16px}.dp-box{width:82px;height:82px}}
 @media(prefers-reduced-motion:reduce){.contact-buttons a,.passing-archive-button{animation:none!important}}
+/* =========================================
+   GURUJI PREMIUM ANIMATIONS & EFFECTS (NEW)
+   ========================================= */
 
+/* 1. सभी बटन्स के लिए शानदार चमकता हुआ इफेक्ट */
+.channel-link, .contact-buttons a, .passing-archive-button, .ad a, .back-markets, .market-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+/* चमकती हुई लाइट (Shine Effect) */
+.channel-link::before, .contact-buttons a::before, .passing-archive-button::before, .ad a::before, .back-markets::before, .market-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-25deg);
+    animation: gurujiShine 3s infinite;
+    z-index: -1;
+}
+
+/* बटन दबाने पर (Click Effect) */
+.channel-link:active, .contact-buttons a:active, .passing-archive-button:active, .ad a:active, .back-markets:active, .market-btn:active {
+    transform: scale(0.92) !important;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.8) !important;
+}
+
+/* 2. मार्केट बटन को और आकर्षक बनाना */
+.market-btn {
+    animation: marketPulse 3s infinite alternate;
+}
+.market-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(25, 134, 108, 0.3);
+}
+
+/* 3. वेबसाइट के ऊपर "GURUJI GUESSING ZONE" टाइटल को शानदार गोल्डन (Golden) बनाना */
+.brand-line .brand {
+    background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+    background-size: 200% auto;
+    color: transparent !important;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: goldShine 4s linear infinite;
+    font-weight: 900 !important;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3); /* टेक्स्ट के पीछे हल्की परछाई */
+}
+
+/* 4. पोस्ट के अंदर हेडिंग और डिज़ाइन को शानदार बनाना */
+.post-head .meta {
+    background: linear-gradient(120deg, #e3f9ed, #f3f0ff) !important;
+    border: 1px solid #d4b85a;
+    color: #6b4c1b !important;
+    font-weight: 800;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    padding: 6px 12px;
+    border-radius: 25px;
+}
+.post-text {
+    font-size: 18px !important;
+    line-height: 1.6 !important;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+    letter-spacing: 0.5px;
+}
+/* पोस्ट के अंदर लाइक/कमेंट बटन */
+.action {
+    background: linear-gradient(120deg, #ffffff, #f0fff4) !important;
+    border: 1.5px solid #19866c !important;
+    color: #19866c !important;
+    font-weight: 900 !important;
+    font-size: 13px !important;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(25, 134, 108, 0.15);
+}
+.action:active {
+    background: #19866c !important;
+    color: #ffffff !important;
+    transform: scale(0.9);
+}
+
+/* =========================================
+   ANIMATIONS (KEYFRAMES)
+   ========================================= */
+
+/* चमकती लाइट का एनिमेशन */
+@keyframes gurujiShine {
+    0% { left: -100%; }
+    20% { left: 100%; }
+    100% { left: 100%; }
+}
+
+/* बटन के फूलने (Pulse) का एनिमेशन */
+@keyframes marketPulse {
+    0% { box-shadow: 0 0 0 0 rgba(25, 134, 108, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(25, 134, 108, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(25, 134, 108, 0); }
+}
+
+/* सुनहरे रंग की चमक (Gold Shine) */
+@keyframes goldShine {
+    to { background-position: 200% center; }
+}
 </style>
 </head>
 <body>
