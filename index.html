@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guruji Guessing Zone</title>
+<style>
+:root{--bg:#f1faf5;--card:#fff;--ink:#29443c;--muted:#789087;--green:#19866c;--purple:#8272c6;--line:#dceee4;--shadow:0 12px 32px rgba(38,111,82,.09)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(145deg,#f4fff8,#f5f2ff);color:var(--ink);padding-bottom:30px}
+.hero{position:relative;text-align:center;padding:6px 9px 10px;background:linear-gradient(125deg,#e3f9ed,#f3f0ff 65%,#fff9e9);border-bottom:1px solid var(--line)}
+.language-bar{margin:-6px -9px 7px;padding:7px 9px;background:#ffffffbb;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.language-bar label{font-size:12px;font-weight:bold}
+.language-bar select{padding:8px;border:1px solid var(--line);border-radius:9px;background:white}
+.dp-box{width:clamp(64px,16vw,78px);height:clamp(64px,16vw,78px);aspect-ratio:1;margin:0 auto 5px;overflow:hidden;background:#fff;border:2px solid #e5c86a;border-radius:50%;box-shadow:0 3px 12px #4b267733}
+.dp{display:block;width:100%;height:100%;object-fit:cover;background:#fff;border:0;border-radius:50%;box-shadow:none}
+.brand{font-size:clamp(22px,5vw,31px);font-weight:1000;color:#237963;margin:0}
+.diamond{color:#c49b4c}
+.tagline{display:inline-block;margin-top:8px;padding:6px 14px;background:white;border:1px solid #e8dfc7;border-radius:30px;color:#78663d;font-size:11px;font-weight:bold}
+.live{position:absolute;right:12px;top:58px;border-radius:20px;background:#ffe8ed;color:#ce4965;padding:5px 10px;font-size:10px;font-weight:bold}
+main{max-width:780px;margin:auto;padding:0 13px}
+.panel{background:#ffffffed;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin:15px 0;padding:16px}
+.channel-title{text-align:center;font-size:11px;font-weight:bold;color:#83958c;letter-spacing:1px;margin-bottom:12px}
+.channel-links,.contact-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.channel-link,.contact-buttons a{flex:1;min-width:130px;text-align:center;text-decoration:none;color:white;padding:11px 13px;border-radius:30px;font-size:12px;font-weight:bold;position:relative;overflow:hidden}
+.whatsapp{background:linear-gradient(120deg,#159d71,#48c99a)}
+.telegram{background:linear-gradient(120deg,#378bb9,#62b7d8)}
+.instagram{background:linear-gradient(120deg,#833ab4,#fd1d1d,#fcb045)}
+.youtube{background:linear-gradient(120deg,#d71920,#ff5555)}
+.glow-button{animation:softPulse 2.4s ease-in-out infinite}
+.glow-button:after{content:"";position:absolute;top:-50%;left:-80%;width:45%;height:200%;background:linear-gradient(90deg,transparent,#ffffff99,transparent);transform:rotate(22deg);animation:lightSweep 3.2s linear infinite;pointer-events:none}
+@keyframes softPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14);box-shadow:0 0 13px #d8c7ff99}}
+@keyframes lightSweep{0%{left:-80%}65%,100%{left:140%}}
+.updates{padding:0;overflow:hidden}.ticker-wrap{display:none;overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#fff0c7,#f8d7ff,#fff0c7);border:1px solid #d9a93d;border-radius:14px;margin:12px 0;padding:11px 0;color:#6c267e;font-weight:900;box-shadow:0 5px 18px #a94cff22}.ticker-track{display:inline-block;padding-left:100%;animation:gzTicker 24s linear infinite}.ticker-track span{display:inline-block;margin-right:38px}@keyframes gzTicker{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+.notice{display:none;padding:16px;background:linear-gradient(120deg,#fff9e9,#fff);border-bottom:1px solid #f0e5c8;position:relative}
+.notice h2{font-size:17px;color:#a47728;margin:0 0 8px}
+.notice p,.membership p{font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#536e62}
+.membership{display:none;padding:16px;background:linear-gradient(135deg,#f4efff,#fff9e9)}
+.member-label{font-size:10px;font-weight:bold;color:#8d78c1;letter-spacing:1px;margin-bottom:7px}
+.membership h2{font-size:17px;color:#725bb3;margin:0 0 8px}
+.contact-buttons{margin-top:13px}
+.contact-buttons a{border-radius:10px}
+.heading{text-align:center;margin:23px 0 12px}
+.heading h2{font-size:19px;color:#287d67;margin:0}
+.heading p{font-size:12px;color:var(--muted);margin-top:5px}
+.market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.passing-market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.passing-market-records{margin-top:14px}
+.market-btn{border:1px solid #d8eee2;background:linear-gradient(140deg,#f7fff9,#f8f6ff);color:#397c68;padding:13px 8px;border-radius:13px;font-size:13px;font-weight:bold;cursor:pointer}
+.market-btn.active{background:linear-gradient(120deg,#c9f1dc,#e2dcff);border-color:#a5d9bd}.market-btn .market-counts{display:block;font-size:10px;font-weight:700;margin-top:7px;color:#7750a6}.market-btn .new-badge{display:inline-block;margin-left:5px;padding:2px 7px;border-radius:20px;background:#e32636;color:#fff;font-size:10px;box-shadow:0 0 8px #e3263680}
+.feed-title{text-align:center;font-size:20px;color:#267b66;padding:7px 0 14px;border-bottom:1px solid var(--line);margin:0 0 12px}
+.post{background:linear-gradient(150deg,#fff,#fbfffc);border:1px solid #dfede5;border-radius:16px;padding:12px;margin:11px 0;overflow:hidden;text-align:center}
+.post-head{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.meta{font-size:10px;color:#72877d;background:#f0f8f3;border-radius:20px;padding:5px 9px}
+.post-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:16px;font-weight:bold;margin:10px auto;color:#304b41;text-align:center;width:100%;max-width:100%;padding:0 2px}
+.post-img{display:block;width:100%;max-height:390px;object-fit:contain;background:#f4f8f5;border-radius:12px;margin:10px 0}
+.actions{display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid #e8f0eb;padding-top:11px}
+.action{flex:1;min-width:65px;border:1px solid #deeee5;background:#f6fcf8;color:#427b68;border-radius:10px;padding:9px 5px;font-size:11px;font-weight:bold;cursor:pointer}
+.action:disabled{opacity:.6}
+.comment-panel{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed #d8e9df}
+.comment-form{display:grid;grid-template-columns:1fr 1.5fr auto;gap:7px}
+.comment-form input{width:100%;min-width:0;padding:10px;border:1px solid #dcebe2;border-radius:9px}
+.send{border:0;border-radius:9px;padding:9px 13px;background:#20886c;color:white;font-size:12px;font-weight:bold;cursor:pointer}
+.comment{padding:10px;margin:7px 0;border:1px solid #e6f0e9;background:#f7fbf8;border-radius:11px;font-size:12px;overflow-wrap:anywhere}
+.comment strong{color:#287c65}
+.reply{margin:8px 0 0 9px;padding:8px 10px;border-left:3px solid #9382d2;border-radius:0 9px 9px 0;background:#f1efff;color:#61569a}
+.congrats{margin-top:11px;padding:10px 12px;border-radius:12px;background:linear-gradient(110deg,#e8faef,#f1efff);border:1px solid #dce9db}
+.congrats-label{font-size:11px;font-weight:bold;color:#268563;margin-bottom:5px}
+.congrats-text{font-size:13px;line-height:1.6;white-space:pre-wrap}
+.empty{text-align:center;color:#84958c;padding:19px;font-size:13px}
+.ad{display:none;text-align:center}
+.ad h3{color:#287c68}
+.ad .ad-market{font-size:11px;font-weight:bold;color:#8c7bd0;letter-spacing:1px}
+.ad img{width:100%;max-height:300px;object-fit:contain;border-radius:12px}
+.ad p{font-size:13px;color:#71867c;line-height:1.6;white-space:pre-wrap}
+.ad a{display:inline-block;text-decoration:none;color:white;background:linear-gradient(110deg,#28a77e,#8c7bd0);padding:12px 25px;border-radius:30px;font-size:13px;font-weight:bold;position:relative;overflow:hidden}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,30px) rotateX(-75deg);opacity:0;pointer-events:none;background:linear-gradient(110deg,#285c4b,#398d70);color:white;border-radius:16px;padding:14px 20px;font-size:13px;transition:.35s;max-width:90%;text-align:center;z-index:1000;box-shadow:0 8px 25px #173f3066}
+.toast.show{opacity:1;transform:translate(-50%,0) rotateX(0);animation:toastFlip .55s ease}
+@keyframes toastFlip{0%{transform:translate(-50%,25px) rotateX(-90deg)}100%{transform:translate(-50%,0) rotateX(0)}}
+.effect-shine{animation:softPulse 2s infinite}.effect-lightning{animation:flashLight 1.8s infinite}.effect-fireworks{animation:fireGlow 2s infinite}.effect-gift{animation:giftBounce 2s infinite}.effect-rainbow{animation:rainbowGlow 3s linear infinite}.effect-pulse{animation:pulse 1.5s infinite}.effect-bounce{animation:giftBounce .8s infinite}.effect-shake{animation:shake .5s infinite}.effect-rotate{animation:rotateEffect 4s linear infinite}.effect-glow{animation:glowEffect 2s infinite}.effect-border-flow{animation:borderFlow 3s linear infinite}.effect-shimmer{animation:shimmer 2s infinite}.effect-heartbeat{animation:heartbeat 1.3s infinite}.effect-swing{transform-origin:top center;animation:swing 2s infinite}.effect-zoom{animation:zoomEffect 2s infinite}.effect-wobble{animation:wobble 2s infinite}.effect-flash{animation:flashLight 1s infinite}.effect-float{animation:floatEffect 3s infinite}.effect-neon{animation:neonEffect 1.5s infinite}.effect-sparkle{animation:sparkleEffect 2s infinite}
+@keyframes flashLight{0%,85%,100%{filter:brightness(1)}88%{filter:brightness(1.7)}91%{filter:brightness(.9)}94%{filter:brightness(1.5)}}
+@keyframes fireGlow{0%,100%{box-shadow:0 0 5px #ffb45b}50%{box-shadow:0 0 20px #ff7a59,0 0 30px #ffd45b}}
+@keyframes giftBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes rainbowGlow{0%{box-shadow:0 0 12px #ff8585}25%{box-shadow:0 0 12px #ffe17b}50%{box-shadow:0 0 12px #83dfae}75%{box-shadow:0 0 12px #91baff}100%{box-shadow:0 0 12px #d69aff}}
+@keyframes pulse{50%{transform:scale(1.015)}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}@keyframes rotateEffect{50%{filter:hue-rotate(90deg)}}@keyframes glowEffect{50%{box-shadow:0 0 18px #a98aff}}@keyframes borderFlow{50%{border-color:#9c76e9;box-shadow:0 0 15px #9c76e966}}@keyframes shimmer{50%{filter:brightness(1.25)}}@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.03)}30%{transform:scale(1)}45%{transform:scale(1.03)}}@keyframes swing{20%{transform:rotate(2deg)}40%{transform:rotate(-2deg)}60%{transform:rotate(1deg)}}@keyframes zoomEffect{50%{transform:scale(1.02)}}@keyframes wobble{25%{transform:rotate(-1deg)}75%{transform:rotate(1deg)}}@keyframes floatEffect{50%{transform:translateY(-5px)}}@keyframes neonEffect{50%{box-shadow:0 0 7px #e8aaff,0 0 18px #9c78ff}}@keyframes sparkleEffect{50%{filter:brightness(1.3) saturate(1.5)}}
+.card-glass{background:#ffffffa8!important;backdrop-filter:blur(8px)}.card-gradient{background:linear-gradient(135deg,#fff0d9,#f0eaff)!important}.card-bold{border:2px solid #8d72ca!important;box-shadow:0 8px 22px #8d72ca22!important}.card-dashed{border:2px dashed #7db99c!important}.card-neon{border:1px solid #a78aff!important;box-shadow:0 0 15px #a78aff66!important}.card-classic{}
+body.colorful{background:linear-gradient(145deg,#fff0f4,#fff8df 48%,#eaf4ff)}body.colorful .hero{background:linear-gradient(120deg,#ffb9d1,#ffe7a8 48%,#b8e9ff)}body.colorful .brand{color:#803c83}body.colorful .diamond{color:#e15d78}body.colorful .heading h2,body.colorful .feed-title{color:#a34d82}body.colorful .market-btn.active{background:linear-gradient(120deg,#ffc7df,#ffe7a8,#bdeaff)}body.colorful .membership{background:linear-gradient(130deg,#ffe1ed,#fff0c4,#dff1ff)}
+body.royal{background:linear-gradient(145deg,#f4efff,#e8e0ff)}body.royal .hero{background:linear-gradient(120deg,#ded0ff,#f8edff)}body.royal .brand,body.royal .heading h2,body.royal .feed-title{color:#6845a6}body.royal .market-btn.active{background:linear-gradient(120deg,#d9c4ff,#f0dfff)}
+body.ocean{background:linear-gradient(145deg,#e8f8ff,#e8f5f4)}body.ocean .hero{background:linear-gradient(120deg,#c9edff,#d8f8ed)}body.ocean .brand,body.ocean .heading h2,body.ocean .feed-title{color:#176b91}body.ocean .market-btn.active{background:linear-gradient(120deg,#bcecff,#c8f5e9)}
+body.sunset{background:linear-gradient(145deg,#fff0e7,#fff5d9)}body.sunset .hero{background:linear-gradient(120deg,#ffd0b4,#ffe8a9)}body.sunset .brand,body.sunset .heading h2,body.sunset .feed-title{color:#b65b36}body.sunset .market-btn.active{background:linear-gradient(120deg,#ffd2b8,#ffedb0)}
+body.neon{background:radial-gradient(circle at 15% 0%,#5010a5 0,#18002e 48%,#080018 100%);color:#fff4ff}body.neon .hero{background:linear-gradient(120deg,#23004c,#5b0e9d 55%,#17002c);border-bottom:2px solid #ffd84d;box-shadow:0 8px 30px #9e32ff55}body.neon .brand{font-family:Georgia,serif;font-weight:1000;letter-spacing:.3px;color:#ffe68a;text-shadow:0 2px 0 #8b3100,0 0 9px #ffb52e,0 0 22px #d34dff}body.neon .diamond{color:#ffe36a}body.neon .tagline{background:#21003c;color:#ffe7a2;border:1px solid #ffcf46;box-shadow:0 0 14px #a43cff}body.neon .panel,body.neon .post{background:linear-gradient(145deg,#250044ee,#43006dee);border:1px solid #c34cff;box-shadow:0 0 18px #9e35ff55;color:#fff}body.neon .heading h2,body.neon .feed-title{color:#ffe58a}body.neon .market-btn{background:linear-gradient(110deg,#fff8ff,#e8dcff);color:#31106e;border:2px solid #ffcf46;box-shadow:0 4px 0 #8a4b11,0 0 12px #c74cff55}body.neon .market-btn.active{background:linear-gradient(110deg,#ffe36e,#ff9bce);color:#4b075e}body.neon .post-text{color:#fff5ff}body.neon .meta{background:#4c2470;color:#ffe9a5}body.neon .notice{background:linear-gradient(100deg,#31004f,#7a075b,#31004f);border:1px solid #ffe36e}body.neon .notice h2,body.neon .notice p{color:#fff3b4}body.neon .membership{background:linear-gradient(130deg,#3b075c,#6d1b80)}body.neon .membership h2,body.neon .membership p{color:#fff}body.neon .action{background:#3c1760;color:#ffe9a5;border-color:#b34dff}body.neon .congrats{background:linear-gradient(100deg,#54206d,#7c286b);color:#fff;border-color:#ffcf46}body.neon .ticker-wrap{background:linear-gradient(90deg,#30004f,#79065c,#30004f);border-color:#ffd84d;color:#fff1a8}body.neon .disclaimer-footer{background:#1c0033;color:#f9e8ff;border-color:#b846ff}
+body.dark{background:linear-gradient(145deg,#111827,#20243a);color:#edf4ff}body.dark .hero{background:linear-gradient(120deg,#202b43,#302746);border-color:#41435e}body.dark .brand,body.dark .heading h2,body.dark .feed-title{color:#b8d8ff}body.dark .tagline{background:#29344b;color:#f1dca8;border-color:#50516d}body.dark .panel,body.dark .post{background:#222b3d;border-color:#414a60;color:#edf4ff}body.dark .post-text{color:#f0f4ff}body.dark .meta{background:#303c50;color:#d1dced}body.dark .market-btn{background:#29344b;color:#d7f4e8;border-color:#48566a}body.dark .market-btn.active{background:#46516f}body.dark .notice{background:#373247;border-color:#5a506c}body.dark .notice h2,body.dark .notice p{color:#fff0ca}body.dark .membership{background:#302b45}body.dark .membership h2,body.dark .membership p{color:#eee3ff}body.dark .comment,body.dark .comment-form input{background:#2c374a;color:#eef4ff;border-color:#4a5870}body.dark .reply{background:#39334f;color:#e6dcff}body.dark .congrats{background:#30394b;color:#f2f5ff;border-color:#4c5b70}body.dark .ad h3,body.dark .ad p{color:#eef4ff}
+@media(max-width:520px){main{padding:0 9px}.panel{padding:12px}.comment-form{grid-template-columns:1fr 1fr}.comment-form .send{grid-column:1/-1}.live{top:58px}}
+
+.disclaimer-footer{max-width:900px;margin:22px auto 18px;padding:14px 16px;border:1px solid #dce9df;border-radius:16px;background:linear-gradient(145deg,#f8fff9,#f8f6ff);color:#53665d;box-shadow:0 5px 18px #284b3510}
+.disclaimer-footer h2{margin:0 0 8px;text-align:center;color:#287c65;font-size:16px}
+.disclaimer-footer h3{margin:0 0 10px;text-align:center;color:#765ca8;font-size:13px}
+.disclaimer-footer p,.disclaimer-footer li{font-size:12px;line-height:1.7}
+.disclaimer-footer ul{padding-left:20px;margin:8px 0}
+.disclaimer-footer .disclaimer-end{text-align:center;font-weight:bold;color:#287c65;margin:12px 0 0}
+body.dark .disclaimer-footer{background:linear-gradient(145deg,#222b3d,#302b45);border-color:#414a60;color:#e0e8f2}
+body.dark .disclaimer-footer h2,body.dark .disclaimer-footer .disclaimer-end{color:#a8e6cb}
+body.dark .disclaimer-footer h3{color:#d2c1ff}
+
+/* Guruji live brand line */
+.brand-line{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.5vw,13px);width:100%;max-width:100%;white-space:nowrap}
+.brand-line .brand{font-size:clamp(12px,3.65vw,24px);line-height:1.12;letter-spacing:.1px;white-space:nowrap;margin:0;flex:0 1 auto}
+.brand-star{color:#ffe36a;font-size:clamp(16px,4vw,27px);line-height:1;flex:0 0 auto;text-shadow:0 0 9px #ffbd36}
+.brand-live{display:inline-flex;align-items:center;gap:4px;padding:5px 7px;border-radius:20px;background:linear-gradient(120deg,#b90036,#f04452);color:#fff;font-size:clamp(8px,2.2vw,11px);font-weight:900;letter-spacing:.3px;box-shadow:0 0 10px #ff315d99;flex:0 0 auto;animation:liveFlip 2.4s ease-in-out infinite;transform-origin:center}
+.brand-live i{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 7px #fff;animation:liveBlink 1s steps(2,end) infinite}
+@keyframes liveFlip{0%,82%,100%{transform:perspective(100px) rotateX(0)}88%{transform:perspective(100px) rotateX(75deg)}94%{transform:perspective(100px) rotateX(0)}}
+@keyframes liveBlink{50%{opacity:.35}}
+body.neon .brand-line{gap:clamp(4px,1.3vw,12px)}
+body.neon .brand-live{border:1px solid #ffd84d}
+body.neon .brand-star{color:#ffe36a}
+body.neon .membership h2,body.neon .membership p{color:var(--member-text-color,#fff4ff)!important}
+#passingEntry{margin-top:12px}
+#passingEntry>button{min-height:48px;border-radius:14px;background:linear-gradient(100deg,#330052,#7600a8,#330052);border:1px solid #ffd84d;color:#fff2b4;font-weight:900;font-size:16px;box-shadow:0 0 14px #a43cff77}
+body.neon #passingEntry>button{background:linear-gradient(100deg,#330052,#7600a8,#330052);border:1px solid #ffd84d;color:#fff2b4}
+body.neon #passingRecordsSection .feed-title{color:#ffe58a}
+@media(max-width:380px){.brand-line{gap:4px}.brand-line .brand{font-size:12px}.brand-live{font-size:7px;padding:4px 5px}.brand-star{font-size:14px}}
+
+
+body.neon .ticker-wrap{background:linear-gradient(90deg,#26003f,#68008e,#26003f);border:1px solid #ffd84d;color:#fff0a6;box-shadow:0 0 15px #a43cff88}
+.ticker-track{animation-duration:30s}
+.ticker-track span{padding:0 8px}
+
+
+/* Compact live passing ticker: replaces the oversized duplicate heading card */
+.ticker-wrap{cursor:pointer;min-height:48px;padding:10px 0;display:none;user-select:none}
+.ticker-wrap:active{filter:brightness(1.12)}
+.ticker-wrap:focus{outline:2px solid #ffd84d;outline-offset:3px}
+.ticker-track{width:max-content;min-width:100%;white-space:nowrap}
+.passing-archive-panel{margin-top:7px;padding:9px 10px}.passing-archive-panel .feed-title{font-size:15px;padding:2px 0 7px;margin:0 0 6px}.passing-archive-panel .post{padding:10px;margin:7px 0}.passing-archive-panel .post-text{margin:7px auto;font-size:14px}.passing-archive-panel .post-head{align-items:center}
+body.neon .passing-archive-panel{background:linear-gradient(145deg,#250044ee,#43006dee);border:1px solid #c34cff;color:#fff}
+body.neon .passing-archive-panel .feed-title{color:#ffe58a}
+
+
+.site-clock{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border:1px solid #e7dba9;border-radius:18px;background:#fffdf4;color:#65552c;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 2px 8px #6c5b2110}
+body.neon .site-clock{background:#2a0646;border-color:#ffd84d;color:#ffe8a0;box-shadow:0 0 9px #a43cff66}
+body.dark .site-clock{background:#29344b;border-color:#50516d;color:#f1dca8}
+@media(max-width:380px){.language-bar{gap:6px}.site-clock{font-size:10px;padding:5px 8px}}
+
+
+.passing-archive-trigger{display:flex;justify-content:center;margin:7px auto 10px;padding:0 12px}
+.passing-archive-button{border:1px solid #d6b85b;border-radius:22px;padding:8px 16px;background:linear-gradient(110deg,#fff8df,#f2e9ff);color:#593078;font-weight:800;font-size:13px;box-shadow:0 3px 10px #8c65a322;cursor:pointer}
+.passing-archive-button:active{transform:scale(.98)}
+body.neon .passing-archive-button{background:linear-gradient(110deg,#3c075d,#26003f);border-color:#ffd84d;color:#ffe8a0}
+body.dark .passing-archive-button{background:#2d2944;color:#f4df9b;border-color:#b99b56}
+.market-entry{display:flex;flex-direction:column;min-width:0;gap:0}
+.market-entry>#feedSection{width:100%;min-width:0;margin:5px 0 9px;padding:10px 9px;grid-column:auto}
+.market-entry>#feedSection .feed-title{font-size:17px;margin:2px 0 10px}
+.market-entry>#feedSection .post{margin:8px 0;padding:10px}
+.market-entry>#feedSection .post-text{font-size:15px;line-height:1.5}
+
+
+.updates{padding:10px;overflow:visible;background:transparent;display:flex;flex-direction:column;gap:12px}
+.notice{display:none;padding:14px 16px;background:linear-gradient(120deg,#fffaf0,#fffdf8);border:1px solid #eadfca;border-radius:14px;position:relative;box-shadow:0 3px 10px #b99c6310}
+.membership{display:none;padding:15px 16px;background:linear-gradient(135deg,#f8f4ff,#fffaf0);border:1.5px solid #c9b5e9;border-radius:15px;box-shadow:0 4px 13px #8b70bd16}
+body.neon .notice{background:linear-gradient(120deg,#fff8e8,#fffdf7);border-color:#e8d6a8}
+body.neon .membership{background:linear-gradient(135deg,#f5edff,#fff9e8);border:1.5px solid #b99adf}
+body.dark .notice{background:#2b3040;border-color:#615c48}
+body.dark .membership{background:#302b43;border-color:#75619a}
+
+
+.market-feed-view{width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:12px 0;padding:14px}
+.market-feed-view .feed-title{font-size:20px;line-height:1.25;margin:8px 0 12px}
+.market-feed-view #postsContainer{width:100%;max-width:100%;min-width:0}
+.market-feed-view .post{width:100%;max-width:100%;box-sizing:border-box;margin:10px 0;padding:14px}
+.market-feed-view .post-text{width:100%;max-width:100%;box-sizing:border-box;text-align:center;overflow-wrap:anywhere}
+.back-markets{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d9c99a;border-radius:20px;padding:7px 12px;background:linear-gradient(110deg,#fff9e8,#f5edff);color:#644b80;font-size:12px;font-weight:800;cursor:pointer}
+body.neon .back-markets{background:#31004f;color:#ffe9a0;border-color:#d9a7ff}
+@media(max-width:480px){.market-feed-view{padding:12px}.market-feed-view .post{padding:12px}.market-feed-view .feed-title{font-size:18px}}
+
+
+/* Celebration lighting for successful visitor actions */
+.toast.success-glow{background:linear-gradient(110deg,#0e8b69,#4a9f83 48%,#8a70c8);border:1px solid #d9fff0;box-shadow:0 0 0 3px #7de5bf55,0 0 24px #49d7a4aa,0 10px 34px #173f3066;font-weight:800;animation:successToastGlow .7s cubic-bezier(.2,1.4,.4,1)}
+.toast.success-glow:after{content:"✦  ✨  ✦";display:block;font-size:12px;letter-spacing:8px;color:#fff2a8;margin-top:4px;animation:successTwinkle 1.2s ease-in-out infinite alternate}
+@keyframes successToastGlow{0%{filter:brightness(.7);transform:translate(-50%,18px) scale(.88)}70%{filter:brightness(1.25);transform:translate(-50%,-2px) scale(1.04)}100%{filter:brightness(1);transform:translate(-50%,0) scale(1)}}
+@keyframes successTwinkle{from{opacity:.55;text-shadow:0 0 2px #fff}to{opacity:1;text-shadow:0 0 10px #ffe98a,0 0 18px #fff}}
+
+
+/* Guruji premium visual refresh */
+.hero{background:radial-gradient(circle at 15% 0%,#fff4c8 0,transparent 32%),linear-gradient(125deg,#092f36 0%,#145b58 42%,#39265f 100%);border-bottom:3px solid #e6c66a;box-shadow:0 10px 28px #102f3b35;padding-bottom:15px}
+.language-bar{background:#ffffffdf;border-radius:0 0 14px 14px}
+.dp-box{width:clamp(82px,19vw,100px);height:clamp(82px,19vw,100px);border:3px solid #f5d879;box-shadow:0 0 0 4px #ffffff30,0 0 24px #ffd76b99;margin-top:7px}
+.brand-line .brand{font-size:clamp(17px,4.4vw,29px);color:#fff2b7!important;text-shadow:0 2px 0 #562b19,0 0 10px #ffd56c,0 0 22px #40d9c0;letter-spacing:.35px}
+.brand-star{color:#ffe18b;text-shadow:0 0 12px #ffd86c}
+.tagline{background:linear-gradient(100deg,#fff1bd,#fff,#d8fff1);color:#174c4a;border:1px solid #f1d27a;font-size:11px;font-weight:900;box-shadow:0 4px 18px #001b2944;letter-spacing:.25px}
+.channel-title{color:#7c5a20;font-size:12px}
+.channel-link{font-size:13px;min-height:44px;box-shadow:0 5px 14px #152d2a24;border:1px solid #ffffff65}
+.channel-link:active,.passing-archive-button:active,.back-markets:active{transform:scale(.97)}
+.channel-link .brand-icon,.member-brand-icon{width:17px;height:17px;vertical-align:-3px;margin-right:5px;fill:currentColor}
+.membership{background:linear-gradient(130deg,#fff4d5,#f5edff 55%,#e4fff5);border:2px solid #d9b95e;box-shadow:0 8px 24px #a47c3030}
+.membership h2{font-size:18px}
+.contact-buttons a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(110deg,#087d55,#22b77d,#087d55);background-size:220% 100%;box-shadow:0 6px 16px #07865455;border:1px solid #b7f2d4;animation:memberFlip 4.8s ease-in-out infinite,memberShine 3.2s linear infinite;transform-style:preserve-3d}
+@keyframes memberFlip{0%,78%,100%{transform:rotateY(0)}84%{transform:rotateY(18deg)}90%{transform:rotateY(-12deg)}96%{transform:rotateY(0)}}
+@keyframes memberShine{to{background-position:220% 0}}
+.market-btn{font-size:14px;padding:14px 8px;background:linear-gradient(135deg,#fffdf4,#f1f0ff 58%,#e9fff5);color:#345b68;border:1px solid #d7c58b;box-shadow:0 4px 12px #263e3510}
+.market-btn .market-counts{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;font-size:10px;color:#477365}
+.market-counts .post-count{color:#168653;font-weight:900}.market-counts .comment-count{color:#d54858;font-weight:900}
+.market-btn.active{background:linear-gradient(120deg,#d7f9e8,#f4e7ff);border-color:#9b80ca;box-shadow:0 0 0 2px #a88bd522,0 6px 16px #7c5ab522}
+.market-btn .new-badge{display:none!important}
+.passing-archive-button{font-size:14px;padding:11px 20px;background:linear-gradient(110deg,#fff0b9,#fff,#d8f8ee);border:2px solid #d7b64d;box-shadow:0 5px 18px #9c782b33;animation:buttonBreathe 2.8s ease-in-out infinite}
+.back-markets{font-size:14px;padding:10px 17px;background:linear-gradient(110deg,#e8ddff,#fff5d6);box-shadow:0 4px 13px #6c4a9c22}
+@keyframes buttonBreathe{0%,100%{box-shadow:0 5px 18px #9c782b33}50%{box-shadow:0 7px 23px #2eae8955,0 0 0 3px #d7b64d22}}
+.ad{background:linear-gradient(145deg,#fff9e8,#fff 45%,#f3eaff);border:2px solid #d6b65c;box-shadow:0 8px 25px #a57c3130}
+.ad a{background:linear-gradient(110deg,#ff8a00,#e53e72,#7b45c5);box-shadow:0 5px 18px #d65c6b55;border:1px solid #fff5d6;font-size:14px;padding:14px 28px}
+.ad img{max-height:360px;object-fit:contain;background:#fff;border:1px solid #eee3c9;padding:4px}
+@media(max-width:380px){.brand-line .brand{font-size:16px}.dp-box{width:82px;height:82px}}
+@media(prefers-reduced-motion:reduce){.contact-buttons a,.passing-archive-button{animation:none!important}}
+
+
+
+/* Admin-controlled global button animation system (10 styles) */
+
+/* Section-scoped button effects: Market buttons are deliberately excluded. */
+.gz-btn-effect-royal-neon{animation:gzBtnBounce 1.5s infinite ease-in-out}.gz-btn-effect-disco-wobble{animation:gzBtnWobble 1.2s infinite}.gz-btn-effect-somersault{animation:gzBtnSomersault 1.5s infinite}.gz-btn-effect-jelly{animation:gzBtnJelly 1.8s infinite}.gz-btn-effect-auto-flip{animation:gzBtnAutoFlip 3s infinite ease-in-out}.gz-btn-effect-swing{transform-origin:top center;animation:gzBtnSwing 1.5s infinite ease-in-out}.gz-btn-effect-vip-heartbeat{animation:gzBtnHeartbeat 1.3s infinite}.gz-btn-effect-twist{animation:gzBtnTwist 2s infinite ease-in-out}.gz-btn-effect-notice-shake{animation:gzBtnShake 2s infinite}.gz-btn-effect-rubber-spin{animation:gzBtnRubber 2s infinite}
+/* Animation keyframes required by the section-scoped admin button effects. */
+.gz-btn-effect-royal-neon,.gz-btn-effect-disco-wobble,.gz-btn-effect-somersault,.gz-btn-effect-jelly,.gz-btn-effect-auto-flip,.gz-btn-effect-swing,.gz-btn-effect-vip-heartbeat,.gz-btn-effect-twist,.gz-btn-effect-notice-shake,.gz-btn-effect-rubber-spin{display:inline-flex;align-items:center;justify-content:center;transform-origin:center;will-change:transform,filter}
+@keyframes gzBtnBounce{0%,100%{transform:perspective(500px) translateY(0) rotateX(0) scale(1);filter:drop-shadow(0 0 0 rgba(255,215,0,0))}50%{transform:perspective(500px) translateY(-4px) rotateX(12deg) scale(1.045);filter:drop-shadow(0 0 9px rgba(255,215,0,.75))}}
+@keyframes gzBtnWobble{0%,100%{transform:rotate(0)}15%{transform:rotate(-7deg)}30%{transform:rotate(6deg)}45%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
+@keyframes gzBtnSomersault{0%,75%,100%{transform:perspective(600px) rotateY(0) scale(1)}35%{transform:perspective(600px) rotateY(180deg) scale(1.05)}55%{transform:perspective(600px) rotateY(360deg) scale(1)}}
+@keyframes gzBtnJelly{0%,100%{transform:scale(1,1)}25%{transform:scale(1.12,.88)}40%{transform:scale(.9,1.1)}55%{transform:scale(1.06,.94)}70%{transform:scale(.98,1.02)}}
+@keyframes gzBtnAutoFlip{0%,35%,100%{transform:perspective(600px) rotateY(0)}50%,85%{transform:perspective(600px) rotateY(360deg)}}
+@keyframes gzBtnSwing{0%,100%{transform:rotate(0)}25%{transform:rotate(9deg)}75%{transform:rotate(-9deg)}}
+@keyframes gzBtnHeartbeat{0%,100%{transform:scale(1);filter:brightness(1)}15%{transform:scale(1.08);filter:brightness(1.3)}30%{transform:scale(1);filter:brightness(1)}45%{transform:scale(1.06);filter:brightness(1.2)}}
+@keyframes gzBtnTwist{0%,100%{transform:perspective(500px) rotate(0) skew(0)}35%{transform:perspective(500px) rotate(5deg) skew(-5deg)}70%{transform:perspective(500px) rotate(-5deg) skew(5deg)}}
+@keyframes gzBtnShake{0%,85%,100%{transform:translateX(0)}88%,94%{transform:translateX(-4px)}91%,97%{transform:translateX(4px)}}
+@keyframes gzBtnRubber{0%,100%{transform:scale(1) rotate(0)}20%{transform:scale(1.15,.85) rotate(-3deg)}40%{transform:scale(.88,1.12) rotate(3deg)}60%{transform:scale(1.08,.92) rotate(-2deg)}80%{transform:scale(.96,1.04) rotate(1deg)}}
+
+.market-btn.market-click-pop{animation:marketClickPop .38s ease-out}@keyframes marketClickPop{0%{transform:scale(1)}45%{transform:scale(.95);filter:brightness(1.2)}100%{transform:scale(1)}}
+.congrats{position:relative;overflow:hidden}.celebration-art{display:flex;justify-content:center;gap:12px;align-items:center;min-height:34px;margin:0 0 6px;font-size:25px}.celebration-art span{display:inline-block}.celebration-flowers span{animation:flowerFall 2.8s ease-in-out infinite}.celebration-flowers span:nth-child(2n){animation-delay:.35s}.celebration-winner span{animation:trophyDance 1.25s ease-in-out infinite}.celebration-blast span{animation:blastDance .7s ease-in-out infinite alternate}.celebration-confetti span{animation:confettiDance 1.1s ease-in-out infinite alternate}.celebration-art span:nth-child(2){animation-delay:.18s}.celebration-art span:nth-child(3){animation-delay:.36s}.celebration-art span:nth-child(4){animation-delay:.54s}
+@keyframes flowerFall{0%{transform:translateY(-8px) rotate(-25deg);opacity:.4}50%{transform:translateY(5px) rotate(25deg);opacity:1}100%{transform:translateY(-8px) rotate(-25deg);opacity:.5}}@keyframes trophyDance{0%,100%{transform:translateY(0) rotate(-8deg) scale(1)}50%{transform:translateY(-7px) rotate(8deg) scale(1.16)}}@keyframes blastDance{0%{transform:scale(.72) rotate(-16deg)}100%{transform:scale(1.2) rotate(16deg)}}@keyframes confettiDance{0%{transform:translateY(-5px) rotate(-25deg)}100%{transform:translateY(5px) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.gz-btn-effect-royal-neon,.gz-btn-effect-disco-wobble,.gz-btn-effect-somersault,.gz-btn-effect-jelly,.gz-btn-effect-auto-flip,.gz-btn-effect-swing,.gz-btn-effect-vip-heartbeat,.gz-btn-effect-twist,.gz-btn-effect-notice-shake,.gz-btn-effect-rubber-spin,.celebration-art span{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="language-bar"><span id="siteClock" class="site-clock" aria-live="off">🕒 --:--</span><label for="languageSelect">🌐 भाषा चुनें:</label><select id="languageSelect"><option value="hi">हिंदी</option><option value="en">English</option><option value="te">తెలుగు</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option></select></div>
+
+<div class="dp-box"><img id="siteDp" class="dp" src="" alt="Guruji"></div>
+<div class="brand-line"><span class="brand-live"><i></i> LIVE</span><span class="brand-star">✦</span><h1 class="brand">GURUJI GUESSING ZONE</h1><span class="brand-star">✦</span><span class="brand-live"><i></i> LIVE</span></div>
+<p class="tagline">SMART MARKET INSIGHTS • DAILY GUESSING UPDATES • STAY INFORMED</p>
+</header>
+<main>
+<section class="panel"><div class="channel-title">✦ DAILY UPDATES • JOIN OUR CHANNELS ✦</div><div class="channel-links">
+<a id="waBtn" class="channel-link whatsapp glow-button" href="#" target="_blank" rel="noopener"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.2 9.2 0 0 1-4.7-1.3l-.3-.2-3.5.9.9-3.4-.2-.4A9.2 9.2 0 1 1 12 21Zm5.1-6.9c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a7.5 7.5 0 0 1-2.2-1.4 8.3 8.3 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11 11 0 0 0 4.2 3.7c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.8-.7 2.1-1.4s.3-1.3.2-1.4-.2-.2-.5-.3Z"/></svg>WhatsApp Channel</a><a id="igBtn" class="channel-link instagram glow-button" href="#" target="_blank" rel="noopener"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Zm5.8-3.4a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z"/></svg>Instagram</a><a id="tgBtn" class="channel-link telegram glow-button" href="#" target="_blank" rel="noopener"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.2 18.6 20c-.2 1.1-.8 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.5 14.1l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 3c.9-.3 1.7.2 1.5 1.2Z"/></svg>Telegram Channel</a><a id="ytBtn" class="channel-link youtube glow-button" href="#" target="_blank" rel="noopener"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>YouTube</a>
+</div></section>
+<section class="panel updates"><div class="notice" id="noticeBox"><h2 id="noticeTitle">📢 Important Notice</h2><p id="noticeText"></p></div><div class="membership" id="membershipBox"><div class="member-label">✦ MEMBERSHIP INFORMATION ✦</div><h2 id="memberTitle">💎 Membership</h2><p id="memberText"></p><div class="contact-buttons" id="memberContacts"></div></div></section>
+<div class="ticker-wrap" id="passingTicker" aria-live="polite"><div class="ticker-track" id="passingTickerTrack"></div></div>
+<div class="passing-archive-trigger"><button type="button" id="showPassingRecordsBtn" class="passing-archive-button">📋 आज का पासिंग रिकॉर्ड देखें</button></div>
+<section class="panel passing-archive-panel" id="passingRecordsSection" hidden><h2 class="feed-title">आज का पासिंग रिकॉर्ड</h2><div id="passingRecordsList"><p class="empty">रिकॉर्ड लोड हो रहे हैं...</p></div></section>
+<section class="panel" id="marketPanel"><div class="heading"><h2>✧ अपना मार्केट चुनें ✧</h2><p>आज की अपडेट देखने के लिए मार्केट सेलेक्ट करें</p></div><div id="marketList" class="market-grid"><p class="empty">मार्केट लोड हो रहे हैं...</p></div></section>
+
+<section id="feedSection" class="panel market-feed-view" hidden><button type="button" id="backToMarkets" class="back-markets">← सभी मार्केट</button><h2 id="marketTitle" class="feed-title">MARKET UPDATES</h2><div id="postsContainer"></div></section>
+<section class="panel ad" id="adsBox"><div style="font-size:10px;color:#9b80c9;font-weight:bold;letter-spacing:1px">✧ SPECIAL PARTNER ✧</div><div class="ad-market" id="adMarket"></div><h3 id="adTitle"></h3><img id="adImage" alt="Advertisement" hidden><p id="adDescription"></p><a id="adLink" class="glow-button" href="#" target="_blank" rel="noopener">अभी देखें</a></section>
+</main><footer class="disclaimer-footer" aria-label="Disclaimer">
+<h2>⚠️ DISCLAIMER</h2>
+<p>Guruji Guessing Zone publishes market-related Open, Close, Jodi and Panel guesses for informational purposes only. All guesses are uncertain and no result or benefit is guaranteed. This website does not provide betting, wagering, gambling, or online deposit and withdrawal facilities. Users are responsible for complying with the laws applicable in their location. This disclaimer does not constitute legal approval or exemption from any applicable law.</p>
+<p class="disclaimer-end">Guruji Guessing Zone</p>
+</footer>
+<div id="toast" class="toast"></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import{getFirestore,collection,getDocs,query,where,addDoc,doc,getDoc,updateDoc,increment,orderBy,onSnapshot}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig={messagingSenderId:"375876470885",appId:"1:375876470885:web:a8a8e38e93e5522cb75e8c",authDomain:"guruji-guessing-zone-71fff.firebaseapp.com",projectId:"guruji-guessing-zone-71fff",apiKey:"AIzaSyAbcqDGVVJEtdJBqRw9WoEMEDIqAYIMaE4",storageBucket:"guruji-guessing-zone-71fff.firebasestorage.app"};
+const db=getFirestore(initializeApp(firebaseConfig));const $=id=>document.getElementById(id);let toastTimer;const BUTTON_FX=["none","royal-neon","disco-wobble","somersault","jelly","auto-flip","swing","vip-heartbeat","twist","notice-shake","rubber-spin"];function applyButtonEffect(el,style){if(!el)return;el.classList.remove(...BUTTON_FX.filter(x=>x!=="none").map(x=>"gz-btn-effect-"+x));const fx=BUTTON_FX.includes(style)?style:"none";if(fx!=="none")el.classList.add("gz-btn-effect-"+fx)}
+
+function updateSiteClock(){const now=new Date();const time=new Intl.DateTimeFormat("hi-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now);const date=new Intl.DateTimeFormat("hi-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short"}).format(now);$("siteClock").textContent="🕒 "+time+" • "+date}
+updateSiteClock();setInterval(updateSiteClock,1000);
+
+const languages=["hi","en","te","mr","gu"];let selectedLanguage=localStorage.getItem("gz_language")||"hi";if(!languages.includes(selectedLanguage))selectedLanguage="hi";$("languageSelect").value=selectedLanguage;
+$("languageSelect").addEventListener("change",()=>{selectedLanguage=$("languageSelect").value;localStorage.setItem("gz_language",selectedLanguage);const active=document.querySelector("#marketList .market-btn.active");if(active)active.click();loadSettings()});
+const allowedEffects=["none","shine","lightning","fireworks","gift","rainbow","pulse","bounce","shake","rotate","glow","border-flow","shimmer","heartbeat","swing","zoom","wobble","flash","float","neon","sparkle"];const allowedStyles=["classic","glass","gradient","bold","dashed","neon"];
+function toast(text,success=false){const el=$("toast");el.textContent=text;el.classList.remove("show","success-glow");void el.offsetWidth;if(success)el.classList.add("success-glow");el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show","success-glow"),2800)}
+function make(tag,cls="",text=""){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined&&text!==null)el.textContent=text;return el}
+function safeUrl(value){try{const u=new URL(value);return["https:","http:"].includes(u.protocol)?u.href:"#"}catch{return"#"}}
+function dateText(value){if(!value)return"समय उपलब्ध नहीं";const d=value.toDate?value.toDate():new Date(value);return isNaN(d.getTime())?"समय उपलब्ध नहीं":d.toLocaleString("hi-IN")}function passingRecordDateTime(r){if(r.date&&r.time){const d=new Date(r.date+"T"+r.time);if(!isNaN(d.getTime()))return d.toLocaleString("hi-IN")}if(r.createdAt){const d=r.createdAt.toDate?r.createdAt.toDate():new Date(r.createdAt);if(!isNaN(d.getTime()))return d.toLocaleString("hi-IN")}return r.date?new Date(r.date+"T00:00:00").toLocaleDateString("hi-IN"):"समय उपलब्ध नहीं"}
+function cleanEffect(value){return allowedEffects.includes(value)?value:"none"}function cleanStyle(value){return allowedStyles.includes(value)?value:"classic"}
+function setLink(element,value){const url=safeUrl(value);element.href=url;element.style.display=url==="#"?"none":"inline-block"}
+function translatedField(data,key){if(!data)return"";if(selectedLanguage==="hi")return data[key]||"";return data.translations?.[selectedLanguage]?.[key]||data[key]||""}
+function translatedText(data){if(!data)return"";if(selectedLanguage==="hi")return data.text||"";return data.translations?.[selectedLanguage]||data.text||""}
+function applyCardStyle(element,style){element.classList.add("card-"+cleanStyle(style))}
+async function loadSettings(){try{const ids=["links","dp","ads","theme","notice","membership","buttonEffects"];const results=await Promise.all(ids.map(id=>getDoc(doc(db,"settings",id))));const d={};ids.forEach((id,i)=>d[id]=results[i].exists()?results[i].data():{});
+setLink($("waBtn"),d.links.whatsapp);setLink($("igBtn"),d.links.instagram);setLink($("tgBtn"),d.links.telegram);setLink($("ytBtn"),d.links.youtube);
+if(d.dp.imageUrl)$("siteDp").src=safeUrl(d.dp.imageUrl);
+const themes=["aurora","colorful","royal","ocean","sunset","dark","neon"];document.body.classList.remove(...themes);const theme=themes.includes(d.theme.style)?d.theme.style:"aurora";if(theme!=="aurora")document.body.classList.add(theme);
+const buttonFx=d.buttonEffects||{};window.gzButtonFx=buttonFx;["waBtn","igBtn","tgBtn","ytBtn"].forEach(id=>applyButtonEffect($(id),buttonFx.social));applyButtonEffect($("showPassingRecordsBtn"),buttonFx.passing);applyButtonEffect($("adLink"),buttonFx.ads);
+ const notice=d.notice;$("noticeBox").style.display="none";$("noticeBox").className="notice";if(notice.active&&notice.text){const effect=cleanEffect(notice.effect);$("noticeBox").style.display="block";if(effect!=="none")$("noticeBox").classList.add("effect-"+effect);$("noticeTitle").textContent=(notice.emoji||"📢")+" "+translatedField(notice,"title");$("noticeText").textContent=translatedField(notice,"text")}
+const member=d.membership;$("membershipBox").style.display="none";$("membershipBox").className="membership";if(member.active){$("membershipBox").style.display="block";applyCardStyle($("membershipBox"),member.style);const memberTextColor=/^#[0-9a-f]{6}$/i.test(member.textColor||"")?member.textColor:"#fff4ff";$("membershipBox").style.setProperty("--member-text-color",memberTextColor);$("memberTitle").style.color=memberTextColor;$("memberText").style.color=memberTextColor;$("memberTitle").textContent="💎 "+translatedField(member,"title");$("memberText").textContent=translatedField(member,"description");const contacts=$("memberContacts");contacts.replaceChildren();const type=member.contactType||"whatsapp";const contact=String(member.contact||"").trim();let url="#";if(type==="whatsapp"&&contact){const digits=contact.replace(/\D/g,"");if(digits.length>=10&&digits.length<=15)url="https://wa.me/"+digits}else if(type==="telegram"&&contact){url=safeUrl(contact);if(!/^https:\/\/(t\.me|telegram\.me)\//i.test(url))url="#"}if(url!=="#"){const a=make("a","glow-button "+(type==="telegram"?"telegram":"whatsapp"),translatedField(member,"buttonText"));if(type==="whatsapp"){a.innerHTML="<svg class=\"member-brand-icon\" viewBox=\"0 0 24 24\"><path d=\"M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.2 9.2 0 0 1-4.7-1.3l-.3-.2-3.5.9.9-3.4-.2-.4A9.2 9.2 0 1 1 12 21Zm5.1-6.9c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a7.5 7.5 0 0 1-2.2-1.4 8.3 8.3 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11 11 0 0 0 4.2 3.7c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.8-.7 2.1-1.4s.3-1.3.2-1.4-.2-.2-.5-.3Z\"/></svg>"+a.textContent}else a.textContent="✈️ "+a.textContent;a.href=url;a.target="_blank";a.rel="noopener";applyButtonEffect(a,buttonFx.membership);contacts.append(a)}else contacts.append(make("p","empty","निजी संपर्क लिंक जल्द उपलब्ध होगा।"))}
+const ads=d.ads;$("adsBox").style.display="none";$("adsBox").className="panel ad";if(ads.title||ads.image||ads.description||ads.link){$("adsBox").style.display="block";applyCardStyle($("adsBox"),ads.style);$("adMarket").textContent=ads.marketName||"";$("adTitle").textContent=translatedField(ads,"title")||"आपके लिए खास ऑफर";$("adDescription").textContent=translatedField(ads,"description");const adUrl=safeUrl(ads.link);$("adLink").href=adUrl;applyButtonEffect($("adLink"),buttonFx.ads);$("adLink").textContent=translatedField(ads,"buttonText")||"अभी देखें";$("adLink").style.display=adUrl==="#"?"none":"inline-block";if(ads.image){$("adImage").src=safeUrl(ads.image);$("adImage").hidden=false}else $("adImage").hidden=true}
+}catch(e){console.error("Settings load error:",e);toast("सेटिंग लोड नहीं हो पाई")}}
+function slug(value){return String(value||"").toLowerCase().trim().replace(/\s+/g,"-")}
+async function loadMarkets(){const box=$("marketList");box.replaceChildren();try{const snap=await getDocs(collection(db,"markets"));if(snap.empty){box.append(make("p","empty","अभी कोई मार्केट उपलब्ध नहीं है।"));return}const firstOrder=["SRIDEVI DAY","TIME BAZAR","MILAN DAY","KALYAN DAY","SRIDEVI NIGHT","MILAN NIGHT","RAJDHANI NIGHT","MAIN BAZAR"];const markets=snap.docs.map(s=>({id:s.id,data:s.data()}));markets.sort((a,b)=>{const ao=Number(a.data.order),bo=Number(b.data.order);const ah=Number.isFinite(ao)&&a.data.order!==undefined,bh=Number.isFinite(bo)&&b.data.order!==undefined;if(ah&&bh)return ao-bo;if(ah!==bh)return ah?1:-1;const ai=firstOrder.indexOf(String(a.data.name||"").toUpperCase()),bi=firstOrder.indexOf(String(b.data.name||"").toUpperCase());return (ai<0?999:ai)-(bi<0?999:bi)||String(a.data.name||"").localeCompare(String(b.data.name||""))});markets.forEach(({data:d})=>{const market=slug(d.name);const entry=make("div","market-entry");const button=make("button","market-btn",`${d.icon||"✧"} ${d.name||"Market"}`);button.type="button";button.dataset.market=market;const counts=make("span","market-counts","पोस्ट और कमेंट अपडेट हो रहे हैं...");button.append(counts);button.addEventListener("click",()=>{button.classList.remove("market-click-pop");void button.offsetWidth;button.classList.add("market-click-pop");showMarket(market,d.name||"Market",button)});entry.append(button);box.append(entry)});await refreshMarketActivity()}catch(e){console.error(e);box.append(make("p","empty","मार्केट लोड नहीं हो पाए।"))}}
+async function refreshMarketActivity(){try{const [postsSnap,commentsSnap]=await Promise.all([getDocs(collection(db,"posts")),getDocs(collection(db,"comments"))]);const postCounts=new Map(),commentCounts=new Map();postsSnap.forEach(s=>{const d=s.data();if(d.isCongrats)return;const k=String(d.market||"");postCounts.set(k,(postCounts.get(k)||0)+1)});const postMarket=new Map();postsSnap.forEach(s=>{const d=s.data();if(!d.isCongrats)postMarket.set(s.id,String(d.market||""))});commentsSnap.forEach(s=>{const k=postMarket.get(String(s.data().postId||""));if(k)commentCounts.set(k,(commentCounts.get(k)||0)+1)});document.querySelectorAll("#marketList .market-btn").forEach(btn=>{const market=btn.dataset.market||"";const p=postCounts.get(market)||0,c=commentCounts.get(market)||0;const badge=btn.querySelector(".market-counts");if(badge)badge.innerHTML=`<span class="post-count">● ${p} पोस्ट</span><span class="comment-count">● ${c} कमेंट</span>`;const n=btn.querySelector(".new-badge");if(n)n.remove()})}catch(e){console.warn("Market activity count:",e)}}
+function renderPassingTicker(snap){const records=snap.docs.map(s=>s.data()).sort((a,b)=>String((b.date||"")+(b.time||"")).localeCompare(String((a.date||"")+(a.time||"")))).slice(0,20);const track=$("passingTickerTrack"),wrap=$("passingTicker");track.replaceChildren();if(!records.length){wrap.style.display="none";return}records.forEach(r=>{const span=make("span","",`🎯 ${r.marketName||r.market||"मार्केट"} • ${r.type||"Passing"}: ${r.result||""} • ${passingRecordDateTime(r)}`);track.append(span)});/* Duplicate the sequence for a seamless continuous marquee */records.forEach(r=>{const span=make("span","",`🎯 ${r.marketName||r.market||"मार्केट"} • ${r.type||"Passing"}: ${r.result||""} • ${passingRecordDateTime(r)}`);track.append(span)});wrap.style.display="block"}
+function startPassingRealtime(){onSnapshot(collection(db,"passingRecords"),renderPassingTicker,error=>console.warn("Passing record live listener:",error))}
+
+async function showMarket(market,name,button){document.querySelectorAll("#marketList .market-btn").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");const feed=$("feedSection");$("marketPanel").hidden=true;feed.hidden=false;$("marketTitle").textContent=name+" • GUESSING";const box=$("postsContainer");box.replaceChildren(make("p","empty","अपडेट लोड हो रही हैं..."));try{const snap=await getDocs(query(collection(db,"posts"),where("market","==",market),orderBy("timestamp","desc")));box.replaceChildren();const posts=snap.docs.filter(s=>!s.data().isCongrats);const congrats=snap.docs.filter(s=>s.data().isCongrats);const linked=new Map(),legacy=[];congrats.forEach(s=>{const d=s.data();if(d.relatedPostId){if(!linked.has(d.relatedPostId))linked.set(d.relatedPostId,[]);linked.get(d.relatedPostId).push({...d,_id:s.id})}else legacy.push({...d,_id:s.id})});
+for(let i=0;i<posts.length;i++){const s=posts[i],d=s.data();const card=make("article","post");if(/^#[0-9a-f]{6}$/i.test(d.backgroundColor||"")){card.style.background=`linear-gradient(145deg,${d.backgroundColor},#ffffff)`;card.style.borderColor=d.backgroundColor}const head=make("div","post-head");head.append(make("span","meta","📅 "+dateText(d.timestamp)),make("span","meta","👁️ "+(d.views||0)+" Views"));card.append(head);if(d.imageUrl){const img=make("img","post-img");img.src=safeUrl(d.imageUrl);img.alt="Post image";img.loading="lazy";card.append(img)}const p=make("p","post-text",translatedText(d));if(/^#[0-9a-f]{6}$/i.test(d.color||""))p.style.color=d.color;card.append(p);
+const messages=[...(linked.get(s.id)||[])];if(i===0)messages.push(...legacy);messages.forEach(c=>{const wrap=make("div","congrats");applyCardStyle(wrap,c.style);const effect=cleanEffect(c.effect);if(effect!=="none")wrap.classList.add("effect-"+effect);if(/^#[0-9a-f]{6}$/i.test(c.color||""))wrap.style.color=c.color;const celebration=["flowers","winner","blast","confetti","none"].includes(c.celebration)?c.celebration:"flowers";const art=make("div","celebration-art celebration-"+celebration);const symbols={flowers:["🌸","🌼","💐","🌺"],winner:["🏆","✨","🥇","🏆"],blast:["💥","🎉","💫","🎊"],confetti:["🎊","✨","🎉","🌟"]};(symbols[celebration]||[]).forEach(symbol=>art.append(make("span","",symbol)));if(celebration!=="none")wrap.append(art);wrap.append(make("div","congrats-label","🎉 बधाई संदेश"),make("div","congrats-text",translatedText(c)));card.append(wrap)});
+const actions=make("div","actions");const like=make("button","action",`❤️ Like (${d.likes||0})`);const comment=make("button","action","💬 Comment");const copy=make("button","action","▢ Copy");const share=make("button","action","↗ Share");[like,comment,copy,share].forEach(b=>{b.type="button";actions.append(b)});card.append(actions);
+like.onclick=async()=>{like.disabled=true;try{await updateDoc(doc(db,"posts",s.id),{likes:increment(1)});d.likes=(d.likes||0)+1;like.textContent=`❤️ Like (${d.likes})`;toast("लाइक करने के लिए धन्यवाद ❤️")}catch(e){toast("लाइक नहीं हो पाया")}finally{like.disabled=false}};
+const area=make("div","comment-panel");const form=make("div","comment-form");const nameInput=make("input"),textInput=make("input");const send=make("button","send","कमेंट भेजें");nameInput.placeholder="आपका नाम";nameInput.maxLength=45;textInput.placeholder="अपना कमेंट लिखें";textInput.maxLength=500;send.type="button";form.append(nameInput,textInput,send);area.append(form);const list=make("div","comments");area.append(list);card.append(area);comment.onclick=()=>{area.style.display=area.style.display==="block"?"none":"block";if(area.style.display==="block")loadComments(s.id,list)};send.onclick=()=>submitComment(s.id,nameInput,textInput,list);
+copy.onclick=async()=>{const content=`${name} - Guruji Guessing Zone\n${translatedText(d)}\n${location.href}`;copy.disabled=true;try{await copyText(content);toast("पोस्ट कॉपी हो गई ✓")}catch(e){toast("कॉपी नहीं हो पाई। ब्राउज़र की अनुमति जाँचें।")}finally{copy.disabled=false}};
+share.onclick=async()=>{const payload={title:"Guruji Guessing Zone - "+name,text:translatedText(d)||"Guruji Guessing Zone",url:location.href};share.disabled=true;try{if(navigator.share)await navigator.share(payload);else{await copyText(payload.title+"\n"+payload.text+"\n"+payload.url);toast("शेयर लिंक कॉपी हो गया ✓")}}catch(e){if(e.name!=="AbortError"){try{await copyText(payload.title+"\n"+payload.text+"\n"+payload.url);toast("शेयर उपलब्ध नहीं था, लिंक कॉपी कर दिया गया ✓")}catch(err){toast("शेयर/कॉपी नहीं हो पाया")}}}finally{share.disabled=false}};
+box.append(card);const key="gz_seen_"+s.id;if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,"1");updateDoc(doc(db,"posts",s.id),{views:increment(1)}).catch(console.warn)}}if(!posts.length)box.append(make("p","empty","इस मार्केट में अभी कोई सामान्य पोस्ट नहीं है।"))}catch(e){console.error("Post load error:",e);box.replaceChildren(make("p","empty","पोस्ट लोड नहीं हो पाईं। Firebase में market और timestamp index जाँचें।"))}}
+async function loadPassingRecords(){
+ const box=$("passingRecordsList");
+ try{
+  const snap=await getDocs(collection(db,"passingRecords"));
+  const today=new Date();
+  const todayKey=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+  const records=snap.docs.map(s=>({id:s.id,...s.data()}))
+   .filter(r=>String(r.date||"")===todayKey)
+   .sort((a,b)=>String((b.date||"")+(b.time||"")).localeCompare(String((a.date||"")+(a.time||""))));
+  box.replaceChildren();
+  if(!records.length){box.append(make("p","empty","आज अभी कोई पासिंग रिकॉर्ड नहीं डाला गया है।"));return}
+  records.forEach(d=>{
+   const market=String(d.market||"");
+   const marketName=String(d.marketName||market||"मार्केट");
+   const card=make("article","post");
+   if(/^#[0-9a-f]{6}$/i.test(d.backgroundColor||"")){card.style.background=`linear-gradient(145deg,${d.backgroundColor},#ffffff)`;card.style.borderColor=d.backgroundColor}
+   const head=make("div","post-head");
+   head.append(make("span","meta","🎯 "+marketName),make("span","meta","📅 "+passingRecordDateTime(d)));
+   card.append(head,make("p","post-text",`${d.type||"Passing"}: ${d.result||""}`));
+   const go=make("button","action","इस मार्केट की पोस्ट देखें");
+   go.type="button";applyButtonEffect(go,(window.gzButtonFx||{}).passing);go.style.maxWidth="170px";go.style.minHeight="34px";go.style.padding="6px 10px";go.style.fontSize="11px";go.style.margin="6px auto 0";
+   go.addEventListener("click",async()=>{
+    go.disabled=true;
+    try{
+     const marketButton=[...document.querySelectorAll("#marketList .market-btn")].find(b=>b.dataset.market===market);
+     await showMarket(market,marketName,marketButton||null);
+     $("feedSection").scrollIntoView({behavior:"smooth",block:"start"});
+    }catch(e){console.error("Open market posts:",e);toast("इस मार्केट की पोस्ट नहीं खुल पाईं")}
+    finally{go.disabled=false}
+   });
+   card.append(go);box.append(card);
+  });
+ }catch(e){console.error("Passing records load error:",e);box.replaceChildren(make("p","empty","पासिंग रिकॉर्ड लोड नहीं हो पाए।"))}
+}
+async function togglePassingArchive(){const section=$("passingRecordsSection");section.hidden=!section.hidden;if(!section.hidden){await loadPassingRecords();section.scrollIntoView({behavior:"smooth",block:"nearest"})}}
+$("showPassingRecordsBtn").addEventListener("click",togglePassingArchive);
+$("backToMarkets").addEventListener("click",()=>{$("feedSection").hidden=true;$("marketPanel").hidden=false;$("marketPanel").scrollIntoView({behavior:"smooth",block:"start"})});
+async function copyText(text){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return}catch(e){console.warn("Clipboard API failed; trying fallback",e)}}fallbackCopy(text)}
+function fallbackCopy(text){const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.left="-9999px";ta.style.top="0";document.body.append(ta);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);const ok=document.execCommand("copy");ta.remove();if(!ok)throw Error("Copy command failed")}
+async function loadComments(postId,list){list.replaceChildren(make("p","empty","कमेंट लोड हो रहे हैं..."));try{const snap=await getDocs(query(collection(db,"comments"),where("postId","==",postId)));list.replaceChildren();if(snap.empty){list.append(make("p","empty","अभी कोई कमेंट नहीं है।"));return}snap.forEach(s=>{const d=s.data(),item=make("div","comment");item.append(make("strong","",`${d.name||"यूज़र"}: `),document.createTextNode(d.comment||""));if(d.reply)item.append(make("div","reply","↳ Admin: "+d.reply));list.append(item)})}catch(e){console.error("Comment load error:",e);list.replaceChildren(make("p","empty","कमेंट लोड नहीं हो पाए।"))}}
+async function submitComment(postId,nameInput,textInput,list){const name=nameInput.value.trim(),comment=textInput.value.trim();if(!name||!comment){toast("नाम और कमेंट दोनों लिखें");return}try{await addDoc(collection(db,"comments"),{postId,name,comment,timestamp:new Date()});nameInput.value="";textInput.value="";toast("कमेंट सफलतापूर्वक सबमिट हो गया ✓",true);await loadComments(postId,list)}catch(e){console.error("Comment submit error:",e);toast("कमेंट नहीं भेजा जा सका")}}
+await loadSettings();await loadMarkets();startPassingRealtime();
+onSnapshot(doc(db,"settings","buttonEffects"),snap=>{const fx=snap.exists()?snap.data():{};window.gzButtonFx=fx;["waBtn","igBtn","tgBtn","ytBtn"].forEach(id=>applyButtonEffect($(id),fx.social));applyButtonEffect($("showPassingRecordsBtn"),fx.passing);document.querySelectorAll("#memberContacts a").forEach(el=>applyButtonEffect(el,fx.membership));applyButtonEffect($("adLink"),fx.ads);document.querySelectorAll("#passingRecordsList .action").forEach(el=>applyButtonEffect(el,fx.passing))},error=>console.warn("Section button animation live update:",error));
+setInterval(()=>{refreshMarketActivity()},30000);
+</script>
+</body>
+</html>
