@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Guruji Guessing Zone Admin V13</title>
+<style>
+:root{--bg:#f1faf5;--ink:#29443c;--green:#19866c;--purple:#8272c6;--line:#dceee4}*{box-sizing:border-box}body{margin:0;padding:15px;font-family:Arial,sans-serif;background:linear-gradient(145deg,#f4fff8,#f5f2ff);color:var(--ink)}header{text-align:center;padding:22px;background:linear-gradient(120deg,#e3f9ed,#f3f0ff);border-radius:16px}header h1{font-size:23px;color:#237963}main{max-width:850px;margin:auto}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:15px 0}nav button,.btn{border:0;border-radius:9px;padding:10px;background:#19866c;color:white;font-weight:bold;cursor:pointer}nav button{background:white;color:#397763;border:1px solid var(--line);font-size:12px}section{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0;box-shadow:0 8px 25px #266f5210}h2{font-size:17px;color:#287d67;margin-top:0}label{display:block;font-size:13px;font-weight:bold;margin:11px 0 5px}input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fbfefc;color:#29443c}textarea{resize:vertical}input[type=checkbox]{width:auto}input[type=color],input[type=file]{padding:6px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{margin-top:10px}.btn:disabled{opacity:.55;cursor:wait}.purple{background:#8272c6}.red{background:#d75c69}.soft{background:#edf7f0;color:#39755e;border:1px solid var(--line)}.status{font-size:12px;margin-top:8px;font-weight:bold;overflow-wrap:anywhere}.item{background:#f8fcf9;border:1px solid var(--line);padding:11px;border-radius:10px;margin:8px 0}.item small{display:block;color:#789087;margin-top:5px;white-space:pre-wrap}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.actions button{font-size:11px;padding:8px}.hidden{display:none!important}.modal-bg{display:none;position:fixed;inset:0;background:#153b30bb;align-items:center;justify-content:center;padding:20px;z-index:999}.modal-bg.show{display:flex}.modal{background:white;border-radius:17px;padding:22px;text-align:center;width:min(330px,100%)}.modal p{font-size:13px;color:#789087}.modal-actions{display:flex;gap:10px}.modal-actions button{flex:1;padding:11px;border:0;border-radius:9px;color:white;font-weight:bold}.hint{font-size:12px;color:#789087;line-height:1.6}.emoji-tools{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.emoji-tools button{border:1px solid #dceee4;background:#f7fcf8;border-radius:9px;padding:7px;font-size:19px;cursor:pointer}.preview-img{max-width:150px;max-height:130px;object-fit:contain;border-radius:10px;margin-top:8px}.dp-admin-box{width:110px;height:110px;aspect-ratio:1;background:#fff;border:2px solid #d8b84e;border-radius:50%;overflow:hidden;box-shadow:0 3px 12px #0002}.dp-admin-box img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}@media(max-width:520px){nav{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}}
+
+main>section{display:none}
+main>section.admin-page-active{display:block}
+nav button.admin-nav-active{background:linear-gradient(120deg,#e7fff3,#f2eaff);border-color:#a7d6c2;color:#176c56;box-shadow:0 3px 12px #39776318}
+
+
+/* Success celebration feedback */
+.success-toast{position:fixed;z-index:2000;left:50%;top:18px;transform:translateX(-50%);width:min(92vw,390px);padding:15px 18px 16px;border:1px solid #b8efd2;border-radius:18px;background:linear-gradient(115deg,#f0fff6,#f5f0ff 55%,#fff9e8);box-shadow:0 12px 38px #174b3733,0 0 0 4px #b9f3d533;text-align:center;color:#176b52;animation:successPop .48s cubic-bezier(.2,1.4,.4,1) both;overflow:hidden}
+.success-toast:before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent,#ffffffaa,transparent 30%);animation:successSweep 1.8s linear infinite;pointer-events:none}
+.success-toast .success-check{position:relative;display:inline-grid;place-items:center;width:36px;height:36px;margin-right:8px;border-radius:50%;background:linear-gradient(135deg,#13aa78,#60d7a4);color:white;font-size:23px;font-weight:900;vertical-align:middle;box-shadow:0 3px 13px #18a97955}
+.success-toast .success-message{position:relative;display:inline-block;max-width:calc(100% - 54px);font-size:15px;font-weight:800;vertical-align:middle;overflow-wrap:anywhere}
+.success-toast .success-spark{position:absolute;pointer-events:none;font-size:15px;animation:sparkFloat 1.25s ease-out forwards}
+.success-toast.out{animation:successOut .35s ease-in forwards}
+@keyframes successPop{0%{opacity:0;transform:translate(-50%,-22px) scale(.86)}70%{transform:translate(-50%,4px) scale(1.025)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes successOut{to{opacity:0;transform:translate(-50%,-18px) scale(.96)}}
+@keyframes successSweep{to{transform:rotate(360deg)}}
+@keyframes sparkFloat{0%{opacity:0;transform:translateY(10px) scale(.5) rotate(0)}25%{opacity:1}100%{opacity:0;transform:translateY(-38px) scale(1.35) rotate(35deg)}}
+@media(prefers-reduced-motion:reduce){.success-toast,.success-toast:before,.success-toast .success-spark{animation:none!important}.success-toast{transform:translateX(-50%)}}
+
+
+.post-palette button{font-size:12px;padding:8px 10px;border:1px solid #d9d0ef;background:linear-gradient(120deg,#fff,#f4efff);color:#514078;font-weight:bold}
+
+.fx-preview{min-width:145px}.fx-preview[data-effect="royal-neon"]{animation:gzBtnBounce 1.5s infinite}.fx-preview[data-effect="disco-wobble"]{animation:gzBtnWobble 1.2s infinite}.fx-preview[data-effect="somersault"]{animation:gzBtnSomersault 1.5s infinite}.fx-preview[data-effect="jelly"]{animation:gzBtnJelly 1.8s infinite}.fx-preview[data-effect="auto-flip"]{animation:gzBtnAutoFlip 3s infinite}.fx-preview[data-effect="swing"]{transform-origin:top center;animation:gzBtnSwing 1.5s infinite}.fx-preview[data-effect="vip-heartbeat"]{animation:gzBtnHeartbeat 1.3s infinite}.fx-preview[data-effect="twist"]{animation:gzBtnTwist 2s infinite}.fx-preview[data-effect="notice-shake"]{animation:gzBtnShake 2s infinite}.fx-preview[data-effect="rubber-spin"]{animation:gzBtnRubber 2s infinite}
+@keyframes gzBtnBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes gzBtnWobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}@keyframes gzBtnSomersault{0%,100%{transform:perspective(500px) rotateX(0)}50%{transform:perspective(500px) rotateX(180deg)}}@keyframes gzBtnJelly{0%,100%{transform:scale(1)}30%{transform:scale(1.1,.9)}50%{transform:scale(.94,1.06)}70%{transform:scale(1.03,.97)}}@keyframes gzBtnAutoFlip{0%,40%{transform:perspective(600px) rotateY(0)}60%,100%{transform:perspective(600px) rotateY(360deg)}}@keyframes gzBtnSwing{0%,100%{transform:rotate(0)}30%{transform:rotate(8deg)}70%{transform:rotate(-8deg)}}@keyframes gzBtnHeartbeat{0%,100%{transform:scale(1)}25%{transform:scale(1.08)}45%{transform:scale(.96)}65%{transform:scale(1.06)}}@keyframes gzBtnTwist{0%,100%{transform:translateY(0) rotate3d(1,1,0,0)}50%{transform:translateY(-5px) rotate3d(1,1,0,180deg)}}@keyframes gzBtnShake{0%,70%,100%{transform:translateX(0)}75%,85%,95%{transform:translateX(-4px)}80%,90%{transform:translateX(4px)}}@keyframes gzBtnRubber{0%,100%{transform:scaleX(1)}30%{transform:scaleX(1.12) scaleY(.92)}60%{transform:scaleX(.94) scaleY(1.06)}}
+</style>
+
+<style>
+body:not(.admin-authenticated)>header,body:not(.admin-authenticated)>main{display:none!important}
+#adminLoginGate{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#f4fff8,#f5f2ff)}
+#adminLoginCard{width:min(420px,100%);padding:24px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px #266f5220}
+#adminLoginCard h2{margin:0 0 8px}
+#adminLoginCard button{width:100%;margin-top:14px}
+#adminLoginStatus{min-height:18px}
+#adminLogout{margin-top:8px;background:#d75c69}
+body.admin-authenticated #adminLoginGate{display:none}
+</style>
+<style>
+#globalButtonPreview[data-effect="royal-neon"]{background:linear-gradient(45deg,#7e22ce,#eab308);box-shadow:0 0 15px #eab30888;animation:gzBounce 1.5s infinite}
+#globalButtonPreview[data-effect="disco-wobble"]{background:linear-gradient(45deg,#ec4899,#8b5cf6);animation:gzWobble 1.2s infinite}
+#globalButtonPreview[data-effect="somersault"]{background:linear-gradient(45deg,#06b6d4,#3b82f6);animation:gzPulse 1.5s infinite}
+#globalButtonPreview[data-effect="jelly"]{background:linear-gradient(45deg,#10b981,#059669);animation:gzJelly 1.8s infinite}
+#globalButtonPreview[data-effect="auto-flip"]{background:linear-gradient(45deg,#f59e0b,#ef4444);animation:gzAutoFlip 3s infinite}
+#globalButtonPreview[data-effect="swing"]{background:linear-gradient(45deg,#f43f5e,#fb923c);transform-origin:top center;animation:gzSwing 1.5s infinite}
+#globalButtonPreview[data-effect="vip-heartbeat"]{background:#111;color:#ffd700;border:2px solid #ffd700;animation:gzHeartbeat 1.3s infinite}
+#globalButtonPreview[data-effect="twist"]{background:linear-gradient(45deg,#6366f1,#a855f7);animation:gzTwist 2s infinite}
+#globalButtonPreview[data-effect="notice-shake"]{background:linear-gradient(45deg,#dc2626,#991b1b);animation:gzShake 2s infinite}
+#globalButtonPreview[data-effect="rubber-spin"]{background:linear-gradient(45deg,#14b8a6,#0ea5e9);animation:gzRubber 2s infinite}
+#globalButtonPreview[data-effect]:not([data-effect="none"]):hover{filter:brightness(1.2);box-shadow:0 0 24px currentColor}
+@keyframes gzBounce{50%{transform:translateY(-8px)}}@keyframes gzWobble{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes gzPulse{50%{transform:scale(1.08)}}@keyframes gzJelly{0%,100%{transform:scale(1)}30%{transform:scale(1.15,.85)}50%{transform:scale(.9,1.1)}70%{transform:scale(1.05,.95)}}
+@keyframes gzAutoFlip{0%,40%{transform:perspective(600px) rotateY(0)}60%,100%{transform:perspective(600px) rotateY(360deg)}}
+@keyframes gzSwing{0%,100%{transform:rotate(0)}30%{transform:rotate(8deg)}70%{transform:rotate(-8deg)}}
+@keyframes gzHeartbeat{0%,100%{transform:scale(1)}25%{transform:scale(1.1)}45%{transform:scale(.95)}65%{transform:scale(1.08)}}
+@keyframes gzTwist{0%,100%{transform:translateY(0) rotate3d(1,1,0,0)}50%{transform:translateY(-6px) rotate3d(1,1,0,180deg)}}
+@keyframes gzShake{0%,70%,100%{transform:translateX(0)}75%,85%,95%{transform:translateX(-5px)}80%,90%{transform:translateX(5px)}}
+@keyframes gzRubber{0%,100%{transform:scaleX(1)}30%{transform:scaleX(1.15) scaleY(.9)}60%{transform:scaleX(.92) scaleY(1.08)}}
+</style>
+</head><body>
+<div id="adminLoginGate">
+  <form id="adminLoginCard">
+    <h2>🔐 Admin Login</h2>
+    <p class="hint">Guruji Guessing Zone के अधिकृत एडमिन ही प्रवेश कर सकते हैं।</p>
+    <label for="adminEmail">Admin Email</label>
+    <input id="adminEmail" type="email" autocomplete="username" required>
+    <label for="adminPassword">Password</label>
+    <input id="adminPassword" type="password" autocomplete="current-password" required>
+    <button class="btn" id="adminLoginButton" type="submit">Login करें</button>
+    <div class="status" id="adminLoginStatus" role="status" aria-live="polite"></div>
+  </form>
+</div>
+
+<header><h1>✧ GURUJI ADMIN STUDIO ✧</h1><p>WEBSITE CONTROL PANEL • V13</p><div class="hint" id="connectionStatus">Firebase से डेटा लोड हो रहा है...</div><button class="btn red" id="adminLogout" type="button">Logout</button></header><main>
+<nav><button data-go="theme">🎨 थीम</button><button data-go="notice">📢 नोटिस</button><button data-go="membership">💎 मेंबरशिप</button><button data-go="links">🔗 लिंक</button><button data-go="ads">📣 विज्ञापन</button><button data-go="markets">⭐ मार्केट</button><button data-go="posts">📝 पोस्ट</button><button data-go="passing">🏆 पासिंग रिकॉर्ड</button><button data-go="congrats">🎉 बधाई</button><button data-go="comments">💬 कमेंट</button><button data-go="dp">📸 DP</button></nav>
+<section id="theme"><h2>🎨 वेबसाइट थीम</h2><label>थीम चुनें</label><select id="themeStyle"><option value="aurora">Aurora Mint</option><option value="colorful">Colorful Celebration</option><option value="royal">Royal Purple</option><option value="ocean">Ocean Blue</option><option value="sunset">Sunset Glow</option><option value="dark">Dark Night</option><option value="neon">👑 Guruji Royal Neon (Gold + Purple)</option></select><p class="hint">Guruji Royal Neon थीम में गोल्डन हाइलाइटिंग, पर्पल ग्लो, चमकता हुआ Guruji Guessing Zone टाइटल और रंगीन मार्केट बटन मिलेंगे।</p><button class="btn" onclick="saveTheme()">थीम सेव करें</button><div class="status" id="themeMsg"></div></section><section id="notice"><h2>📢 Important Notice</h2><label><input type="checkbox" id="noticeActive"> नोटिस दिखाएँ</label><label>नोटिस हेडलाइन</label><input id="noticeTitle" placeholder="आज की जरूरी सूचना"><div class="emoji-tools" data-target="noticeTitle"><button type="button">📢</button><button type="button">⚠️</button><button type="button">🎉</button><button type="button">⭐</button><button type="button">💎</button></div><label>नोटिस संदेश</label><textarea id="noticeText" rows="4" placeholder="नोटिस यहाँ लिखें..."></textarea><div class="emoji-tools" data-target="noticeText"><button type="button">📢</button><button type="button">🎁</button><button type="button">🔥</button><button type="button">❤️</button><button type="button">🏆</button><button type="button">✨</button></div><div class="row"><div><label>नोटिस इफेक्ट</label><select id="noticeEffect" class="effect-options"></select></div><div><label>नोटिस इमोजी</label><input id="noticeEmoji" value="📢" maxlength="12" placeholder="अपना इमोजी लिखें"></div></div><button class="btn" onclick="saveNotice()">नोटिस सेव करें</button><button class="btn red" type="button" onclick="clearNotice()">नोटिस डिलीट करें</button><div class="status" id="noticeMsg"></div></section>
+<section id="membership"><h2>💎 Membership</h2><label><input type="checkbox" id="memberActive"> मेंबरशिप सेक्शन दिखाएँ</label><label>मेंबरशिप हेडलाइन</label><input id="memberTitle" placeholder="GURUJI PREMIUM MEMBERSHIP"><div class="row"><div><label>मेंबरशिप टेक्स्ट कलर</label><input type="color" id="memberTextColor" value="#fff4ff"></div><div><label class="hint">चुना हुआ रंग वेबसाइट पर हेडलाइन और जानकारी में दिखेगा।</label></div></div><div class="emoji-tools" data-target="memberTitle"><button type="button">💎</button><button type="button">👑</button><button type="button">⭐</button><button type="button">🎁</button></div><label>जानकारी, फीस, अवधि और नियम</label><textarea id="memberDescription" rows="4"></textarea><div class="emoji-tools" data-target="memberDescription"><button type="button">💰</button><button type="button">📅</button><button type="button">✅</button><button type="button">📌</button><button type="button">🔥</button></div><div class="row"><div><label>कार्ड स्टाइल</label><select id="memberStyle" class="card-style-options"></select></div><div><label>बटन टेक्स्ट</label><input id="memberButton" placeholder="मेंबरशिप के लिए संपर्क करें"></div></div><label>निजी संपर्क का प्रकार</label><select id="memberContactType"><option value="whatsapp">निजी WhatsApp मोबाइल नंबर</option><option value="telegram">निजी Telegram लिंक</option></select><label>निजी मोबाइल नंबर या Telegram लिंक</label><input id="memberContact" placeholder="919876543210 या https://t.me/username"><p class="hint">WhatsApp नंबर देश के कोड के साथ लिखें। Telegram में निजी चैट का लिंक डालें।</p><div class="row"><div><label>मेंबरशिप बटन एनिमेशन</label><select id="fx_membership" class="section-button-effect"><option value="none">कोई एनिमेशन नहीं</option><option value="royal-neon">1. 👑 Royal Neon 3D Flip</option><option value="disco-wobble">2. 💃 Disco Wobble Dance</option><option value="somersault">3. 🤸 3D Somersault</option><option value="jelly">4. 🍮 Jelly Dance</option><option value="auto-flip">5. 🔄 Auto Continuous Flip</option><option value="swing">6. 🎪 Swing Pendulum</option><option value="vip-heartbeat">7. 💎 VIP Heartbeat Glow</option><option value="twist">8. 🌀 Diagonal 3D Twist</option><option value="notice-shake">9. 📢 Notice Shake</option><option value="rubber-spin">10. 🎯 Rubber Band + Spin</option></select></div><div><label>लाइव प्रीव्यू</label><button type="button" class="btn fx-preview" data-preview="membership">✨ बटन प्रीव्यू</button></div></div><button class="btn" type="button" onclick="saveSectionButtonEffect('membership')">इस सेक्शन का इफेक्ट सेव करें</button><div class="status" id="fxMsg_membership"></div><button class="btn" onclick="saveMembership()">मेंबरशिप सेव करें</button><button class="btn red" type="button" onclick="clearMembership()">मेंबरशिप डिलीट करें</button><div class="status" id="memberMsg"></div></section>
+<section id="links"><h2>🔗 सोशल चैनल लिंक</h2><label>WhatsApp Channel लिंक</label><input id="waLink" placeholder="https://whatsapp.com/channel/..."><label>Instagram लिंक</label><input id="igLink" placeholder="https://instagram.com/..."><label>Telegram Channel लिंक</label><input id="tgLink" placeholder="https://t.me/..."><label>YouTube लिंक</label><input id="ytLink" placeholder="https://youtube.com/..."><div class="row"><div><label>Instagram / Telegram / WhatsApp / YouTube बटन एनिमेशन</label><select id="fx_social" class="section-button-effect"><option value="none">कोई एनिमेशन नहीं</option><option value="royal-neon">1. 👑 Royal Neon 3D Flip</option><option value="disco-wobble">2. 💃 Disco Wobble Dance</option><option value="somersault">3. 🤸 3D Somersault</option><option value="jelly">4. 🍮 Jelly Dance</option><option value="auto-flip">5. 🔄 Auto Continuous Flip</option><option value="swing">6. 🎪 Swing Pendulum</option><option value="vip-heartbeat">7. 💎 VIP Heartbeat Glow</option><option value="twist">8. 🌀 Diagonal 3D Twist</option><option value="notice-shake">9. 📢 Notice Shake</option><option value="rubber-spin">10. 🎯 Rubber Band + Spin</option></select></div><div><label>लाइव प्रीव्यू</label><button type="button" class="btn fx-preview" data-preview="social">✨ बटन प्रीव्यू</button></div></div><button class="btn" type="button" onclick="saveSectionButtonEffect('social')">इस सेक्शन का इफेक्ट सेव करें</button><div class="status" id="fxMsg_social"></div><button class="btn" onclick="saveLinks()">लिंक सेव करें</button><div class="status" id="linksMsg"></div></section>
+<section id="ads"><h2>📣 विज्ञापन</h2><label>विज्ञापन मार्केट नाम</label><input id="adMarket" placeholder="जैसे DELHI MARKET"><label>टाइटल</label><input id="adTitle"><div class="emoji-tools" data-target="adTitle"><button type="button">📣</button><button type="button">🎁</button><button type="button">🔥</button><button type="button">⭐</button></div><label>विवरण</label><textarea id="adDescription" rows="3"></textarea><div class="emoji-tools" data-target="adDescription"><button type="button">✨</button><button type="button">💰</button><button type="button">🎉</button><button type="button">✅</button></div><div class="row"><div><label>बटन टेक्स्ट</label><input id="adButton" placeholder="अभी देखें"></div><div><label>कार्ड स्टाइल</label><select id="adStyle" class="card-style-options"></select></div></div><label>क्लिक URL</label><input id="adLink" placeholder="https://..."><label>विज्ञापन फोटो</label><p class="hint"><strong>सुझाया गया फोटो साइज: 1200 × 675 PX (16:9)।</strong> JPG या PNG रखें; इससे वेबसाइट के विज्ञापन बॉक्स में फोटो साफ और फिट दिखेगी।</p><input type="file" id="adFile" accept="image/*"><label><input type="checkbox" id="removeAdImage"> पुरानी फोटो हटाएँ</label><div class="row"><div><label>विज्ञापन बटन एनिमेशन</label><select id="fx_ads" class="section-button-effect"><option value="none">कोई एनिमेशन नहीं</option><option value="royal-neon">1. 👑 Royal Neon 3D Flip</option><option value="disco-wobble">2. 💃 Disco Wobble Dance</option><option value="somersault">3. 🤸 3D Somersault</option><option value="jelly">4. 🍮 Jelly Dance</option><option value="auto-flip">5. 🔄 Auto Continuous Flip</option><option value="swing">6. 🎪 Swing Pendulum</option><option value="vip-heartbeat">7. 💎 VIP Heartbeat Glow</option><option value="twist">8. 🌀 Diagonal 3D Twist</option><option value="notice-shake">9. 📢 Notice Shake</option><option value="rubber-spin">10. 🎯 Rubber Band + Spin</option></select></div><div><label>लाइव प्रीव्यू</label><button type="button" class="btn fx-preview" data-preview="ads">✨ बटन प्रीव्यू</button></div></div><button class="btn" type="button" onclick="saveSectionButtonEffect('ads')">इस सेक्शन का इफेक्ट सेव करें</button><div class="status" id="fxMsg_ads"></div><button class="btn" onclick="saveAds()">विज्ञापन सेव करें</button><button class="btn red" type="button" onclick="clearAds()">विज्ञापन डिलीट करें</button><div class="status" id="adsMsg"></div></section>
+<section id="markets"><h2>⭐ मार्केट मैनेजमेंट</h2><label>मार्केट नाम</label><input id="marketName"><label>मार्केट आइकन</label><input id="marketIcon" placeholder="⭐"><button class="btn" onclick="addMarket()">मार्केट जोड़ें</button><div class="hint">मार्केट का क्रम बदलने के लिए ↑ ऊपर और ↓ नीचे दबाएँ। यही क्रम वेबसाइट पर भी दिखेगा।</div><div class="status" id="marketMsg"></div><div id="marketList"></div></section>
+<section id="posts"><h2>📝 पोस्ट मैनेजमेंट</h2><input type="hidden" id="editId"><label>मार्केट</label><select id="postMarket"></select><label>पोस्ट टेक्स्ट</label><textarea id="postText" rows="4"></textarea><div class="emoji-tools" data-target="postText"><button type="button">🔥</button><button type="button">🎯</button><button type="button">💥</button><button type="button">⭐</button><button type="button">🏆</button><button type="button">💎</button><button type="button">🎉</button><button type="button">❤️</button></div><div class="row"><div><label>टेक्स्ट रंग</label><input type="color" id="postColor" value="#304b41"></div><div><label>पोस्ट बैकग्राउंड (हल्का रंग)</label><input type="color" id="postBgColor" value="#cdb8ff"></div></div><p class="hint">टेक्स्ट का रंग और हल्का बैकग्राउंड अलग-अलग चुनें। जल्दी चुनने के लिए नीचे तैयार कलर कॉम्बिनेशन दबाएँ:</p><div class="emoji-tools post-palette"><button type="button" data-text="#49317D" data-bg="#E8DFFF">💜 रॉयल पर्पल</button><button type="button" data-text="#155B50" data-bg="#DDF5E9">🌿 मिंट ग्रीन</button><button type="button" data-text="#8A3F26" data-bg="#FFE8D9">🧡 पीच</button><button type="button" data-text="#254D83" data-bg="#E0EEFF">💙 स्काई ब्लू</button><button type="button" data-text="#7A315D" data-bg="#F9E1F0">🌸 रोज़</button></div><div><label>पोस्ट फोटो</label><input type="file" id="postFile" accept="image/*"></div><div id="postPreview"></div><label><input type="checkbox" id="removePostImage"> पुरानी फोटो हटाएँ</label><button class="btn" id="postSave" onclick="savePost()">पोस्ट प्रकाशित करें</button><button class="btn soft hidden" id="cancelEdit" onclick="resetPost()">एडिट रद्द करें</button><div class="status" id="postMsg"></div><div id="postList"></div></section>
+<section id="passing"><h2>🏆 सभी मार्केट का पासिंग रिकॉर्ड</h2>
+<p class="hint">सभी मार्केट के रिकॉर्ड एक ही बॉक्स में लाइन-दर-लाइन लिखें। हर लाइन की शुरुआत वेबसाइट में मौजूद मार्केट के नाम से करें, फिर : लगाकर रिजल्ट लिखें। नीचे चुनी गई तारीख और समय सभी रिकॉर्ड पर लागू होंगे।</p>
+<div class="row"><div><label>दिनांक</label><input type="date" id="passingDate"></div><div><label>समय</label><input type="time" id="passingTime"></div></div>
+<label>सभी मार्केट के पासिंग रिकॉर्ड</label>
+<textarea id="passingBulkText" rows="8" placeholder="SRIDEVI DAY: Open - 45&#10;TIME BAZAR: Jodi - 12-34&#10;MILAN NIGHT: Panel - 123-456&#10;RAJDHANI NIGHT: Close - 78"></textarea>
+<p class="hint"><strong>उदाहरण:</strong><br>SRIDEVI DAY: Open - 45<br>TIME BAZAR: Jodi - 12-34<br>MILAN NIGHT: Panel - 123-456<br><br>Open, Close, Jodi या Panel लिखना वैकल्पिक है।</p>
+<button class="btn soft" type="button" id="fillPassingExample">✍️ उदाहरण भरें</button>
+<div class="row"><div><label>पासिंग रिकॉर्ड बटन एनिमेशन</label><select id="fx_passing" class="section-button-effect"><option value="none">कोई एनिमेशन नहीं</option><option value="royal-neon">1. 👑 Royal Neon 3D Flip</option><option value="disco-wobble">2. 💃 Disco Wobble Dance</option><option value="somersault">3. 🤸 3D Somersault</option><option value="jelly">4. 🍮 Jelly Dance</option><option value="auto-flip">5. 🔄 Auto Continuous Flip</option><option value="swing">6. 🎪 Swing Pendulum</option><option value="vip-heartbeat">7. 💎 VIP Heartbeat Glow</option><option value="twist">8. 🌀 Diagonal 3D Twist</option><option value="notice-shake">9. 📢 Notice Shake</option><option value="rubber-spin">10. 🎯 Rubber Band + Spin</option></select></div><div><label>लाइव प्रीव्यू</label><button type="button" class="btn fx-preview" data-preview="passing">✨ बटन प्रीव्यू</button></div></div><button class="btn" type="button" onclick="saveSectionButtonEffect('passing')">इस सेक्शन का इफेक्ट सेव करें</button><div class="status" id="fxMsg_passing"></div><button class="btn" id="passingSave" onclick="savePassingRecord()">सभी पासिंग रिकॉर्ड सेव करें</button>
+<div class="status" id="passingMsg"></div><h3>सेव किए गए रिकॉर्ड</h3><div id="passingList"></div></section><section id="congrats"><h2>🎉 बधाई संदेश</h2><label>मार्केट</label><select id="conMarket"></select><label>संबंधित पोस्ट</label><select id="relatedPost"><option value="">पोस्ट चुनें</option></select><label>बधाई संदेश</label><textarea id="conText" rows="3"></textarea><div class="emoji-tools" data-target="conText"><button type="button">🎉</button><button type="button">🏆</button><button type="button">💐</button><button type="button">🎁</button><button type="button">💎</button><button type="button">❤️</button><button type="button">🔥</button></div><div class="row"><div><label>बधाई कार्ड इफेक्ट</label><select id="conEffect" class="effect-options"></select></div><div><label>लाइव सेलिब्रेशन</label><select id="conCelebration"><option value="flowers">🌸 फूलों की बारिश</option><option value="winner">🏆 विनर कप एनीमेशन</option><option value="blast">💥 डांसिंग ब्लास्ट</option><option value="confetti">🎊 कॉन्फेटी सेलिब्रेशन</option><option value="none">कोई अतिरिक्त एनीमेशन नहीं</option></select></div></div><div class="row"><div><label>बधाई टेक्स्ट रंग</label><input type="color" id="conColor" value="#268563"></div><div><label>बधाई कार्ड स्टाइल</label><select id="conStyle" class="card-style-options"></select></div></div><button class="btn purple" id="conSave" onclick="saveCongrats()">बधाई प्रकाशित करें</button><div class="status" id="conMsg"></div><div id="conList"></div></section>
+<section id="comments"><h2>💬 कमेंट और एडमिन रिप्लाई</h2><div class="status" id="commentMsg"></div><div id="commentList"></div></section>
+<section id="dp"><h2>📸 वेबसाइट DP</h2><div class="dp-admin-box"><img id="dpAdminPreview" alt="DP Preview"></div><p class="hint"><strong>गोल DP के लिए Square फोटो 500 × 500 PX (1:1) अपलोड करें। सुझाया गया आकार: 500 × 500 PX। वेबसाइट पर DP गोल दिखाई देगी।</strong></p><label>नई DP फोटो अपलोड करें</label><input type="file" id="dpFile" accept="image/*"><div id="dpPreview"></div><button class="btn" onclick="saveDp()">DP सेव करें</button><div class="status" id="dpMsg"></div></section>
+</main><div class="modal-bg" id="modal"><div class="modal"><h3 id="modalTitle">पुष्टि करें</h3><p id="modalText"></p><div class="modal-actions"><button id="yes" style="background:#19866c">हाँ</button><button id="no" style="background:#d75c69">नहीं</button></div></div></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import{getFirestore,collection,addDoc,getDocs,deleteDoc,doc,setDoc,getDoc,updateDoc,query,where,orderBy,writeBatch}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig={messagingSenderId:"375876470885",appId:"1:375876470885:web:a8a8e38e93e5522cb75e8c",authDomain:"guruji-guessing-zone-71fff.firebaseapp.com",projectId:"guruji-guessing-zone-71fff",apiKey:"AIzaSyAbcqDGVVJEtdJBqRw9WoEMEDIqAYIMaE4",storageBucket:"guruji-guessing-zone-71fff.firebasestorage.app"};const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);const cloudName="sdshqrzq",uploadPreset="my_photos";const $=id=>document.getElementById(id);let adImage="",postImage="",passingMarketNames=[];
+const languages=["en","te","mr","gu"];const effects=["none","shine","lightning","fireworks","gift","rainbow","pulse","bounce","shake","rotate","glow","border-flow","shimmer","heartbeat","swing","zoom","wobble","flash","float","neon","sparkle"];const styles=["classic","glass","gradient","bold","dashed","neon"];const emojis=["🎁","🎉","⚡","💥","🏆","💎","⭐","🔥","❤️","💐","👑","✨"];
+document.querySelectorAll(".effect-options").forEach(sel=>effects.forEach(v=>sel.add(new Option(v==="none"?"कोई इफेक्ट नहीं":v,v))));document.querySelectorAll(".card-style-options").forEach(sel=>styles.forEach(v=>sel.add(new Option(v,v))));
+function pastelColor(hex){if(!/^#[0-9a-f]{6}$/i.test(hex||""))return "#eee7ff";const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255,mix=v=>Math.round(v*.18+255*.82).toString(16).padStart(2,"0");return "#"+mix(r)+mix(g)+mix(b)}function successFx(message){
+ const previous=document.querySelector(".success-toast");if(previous)previous.remove();
+ const toast=document.createElement("div");toast.className="success-toast";toast.setAttribute("role","status");toast.setAttribute("aria-live","polite");
+ const check=document.createElement("span");check.className="success-check";check.textContent="✓";
+ const label=document.createElement("span");label.className="success-message";label.textContent=message||"काम सफलतापूर्वक पूरा हुआ";
+ toast.append(check,label);
+ ["✨","✦","💫","⭐","✧","🎉"].forEach((symbol,i)=>{const spark=document.createElement("span");spark.className="success-spark";spark.textContent=symbol;spark.style.left=(8+i*15)+"%";spark.style.top=(i%2===0?"5px":"auto");spark.style.bottom=(i%2===0?"auto":"4px");spark.style.animationDelay=(i*.07)+"s";toast.append(spark)});
+ document.body.append(toast);
+ window.setTimeout(()=>{toast.classList.add("out");window.setTimeout(()=>toast.remove(),380)},2600);
+}
+function status(id,text,error=false){
+ const el=$(id);if(el){el.textContent=text;el.style.color=error?"#c94e5d":"#258360"}
+ if(!error&&/(सफलतापूर्वक|प्रकाशित हो गई|प्रकाशित हो गया|अपडेट हो गई|अपडेट हो गया|सेव हो गया|सेव हो गई|जोड़ दिया गया|हटा दिया गया|हटा दी गई|क्रम सेव हो गया|अपडेट सेव हो गया)/.test(String(text)))successFx(String(text).replace(/[✓🎉✨]+/g,"").trim());
+}function slug(s){return String(s||"").toLowerCase().trim().replace(/\s+/g,"-")}function safeUrl(s){try{let u=new URL(s);return["http:","https:"].includes(u.protocol)?u.href:"#"}catch{return"#"}}function cleanEffect(v){return effects.includes(v)?v:"none"}function cleanStyle(v){return styles.includes(v)?v:"classic"}const buttonEffects=["none","royal-neon","disco-wobble","somersault","jelly","auto-flip","swing","vip-heartbeat","twist","notice-shake","rubber-spin"];function cleanButtonEffect(v){return buttonEffects.includes(v)?v:"none"}document.querySelectorAll(".section-button-effect").forEach(el=>{el.addEventListener("change",()=>{const p=document.querySelector(`[data-preview="${el.id.replace("fx_","")}"]`);if(p)p.dataset.effect=cleanButtonEffect(el.value)})});document.querySelectorAll(".fx-preview").forEach(p=>{const key=p.dataset.preview,sel=$("fx_"+key);if(sel){p.dataset.effect=cleanButtonEffect(sel.value);sel.addEventListener("change",()=>p.dataset.effect=cleanButtonEffect(sel.value))}});window.saveSectionButtonEffect=async key=>{try{const style=cleanButtonEffect($("fx_"+key).value);await setDoc(doc(db,"settings","buttonEffects"),{[key]:style,updatedAt:new Date()},{merge:true});status("fxMsg_"+key,style==="none"?"इस सेक्शन का बटन इफेक्ट बंद है":"इस सेक्शन का इफेक्ट प्रकाशित हो गया ✓")}catch(e){status("fxMsg_"+key,"इफेक्ट सेव नहीं हुआ: "+e.message,true)}};
+function confirmBox(title,text){return new Promise(resolve=>{$("modalTitle").textContent=title;$("modalText").textContent=text;$("modal").classList.add("show");const yes=()=>finish(true),no=()=>finish(false);function finish(v){$("modal").classList.remove("show");$("yes").removeEventListener("click",yes);$("no").removeEventListener("click",no);resolve(v)}$("yes").addEventListener("click",yes);$("no").addEventListener("click",no)})}
+async function uploadImage(file){if(!file)return"";if(!file.type.startsWith("image/"))throw Error("सही फोटो चुनें");const form=new FormData();form.append("file",file);form.append("upload_preset",uploadPreset);const r=await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,{method:"POST",body:form});const d=await r.json();if(!r.ok||!d.secure_url)throw Error(d.error?.message||"फोटो अपलोड नहीं हुई");return d.secure_url}
+async function translateText(text,lang){if(!text)return"";const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=hi&tl="+lang+"&dt=t&q="+encodeURIComponent(text);const r=await fetch(url);if(!r.ok)throw Error("अनुवाद विफल: "+lang);const data=await r.json();if(!data?.[0])throw Error("अनुवाद का जवाब नहीं मिला");return data[0].map(x=>x[0]||"").join("")}
+async function translateFields(fields){const result={};for(const lang of languages){result[lang]={};for(const [key,value]of Object.entries(fields)){if(typeof value==="string"&&value.trim())result[lang][key]=await translateText(value,lang)}}return result}
+function insertEmoji(targetId,emoji){const el=$(targetId),start=el.selectionStart??el.value.length,end=el.selectionEnd??el.value.length;el.value=el.value.slice(0,start)+emoji+el.value.slice(end);el.focus();el.selectionStart=el.selectionEnd=start+emoji.length}
+document.querySelectorAll(".emoji-tools").forEach(group=>group.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>insertEmoji(group.dataset.target,btn.textContent))));function openAdminPage(id){
+ const target=$(id);
+ if(!target){console.error("Admin section not found:",id);return}
+ document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("admin-page-active",s.id===id));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("admin-nav-active",b.dataset.go===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("nav button[data-go]").forEach(b=>b.addEventListener("click",()=>openAdminPage(b.dataset.go)));
+openAdminPage("theme");
+async function loadSettings(){try{const ids=["theme","buttonEffects","notice","membership","links","ads","dp"];const docs=await Promise.all(ids.map(x=>getDoc(doc(db,"settings",x))));const d={};ids.forEach((x,i)=>d[x]=docs[i].exists()?docs[i].data():{});$("themeStyle").value=d.theme.style||"aurora";["social","membership","ads","passing"].forEach(k=>{const el=$("fx_"+k);if(el){el.value=cleanButtonEffect(d.buttonEffects[k]);const p=document.querySelector(`[data-preview="${k}"]`);if(p)p.dataset.effect=el.value}});
+$("noticeActive").checked=!!d.notice.active;$("noticeTitle").value=d.notice.title||"";$("noticeText").value=d.notice.text||"";$("noticeEffect").value=cleanEffect(d.notice.effect);$("noticeEmoji").value=d.notice.emoji||"📢";
+$("memberActive").checked=!!d.membership.active;$("memberTitle").value=d.membership.title||"";$("memberDescription").value=d.membership.description||"";$("memberTextColor").value=/^#[0-9a-f]{6}$/i.test(d.membership.textColor||"")?d.membership.textColor:"#fff4ff";$("memberButton").value=d.membership.buttonText||"";$("memberStyle").value=cleanStyle(d.membership.style);$("memberContactType").value=d.membership.contactType==="telegram"?"telegram":"whatsapp";$("memberContact").value=d.membership.contact||"";
+$("waLink").value=d.links.whatsapp||"";$("igLink").value=d.links.instagram||"";$("tgLink").value=d.links.telegram||"";$("ytLink").value=d.links.youtube||"";
+$("adMarket").value=d.ads.marketName||"";$("adTitle").value=d.ads.title||"";$("adDescription").value=d.ads.description||"";$("adButton").value=d.ads.buttonText||"";$("adLink").value=d.ads.link||"";$("adStyle").value=cleanStyle(d.ads.style);adImage=d.ads.image||"";if(d.dp.imageUrl){$("dpAdminPreview").src=d.dp.imageUrl}
+}catch(e){console.error(e);status("themeMsg","सेटिंग लोड नहीं हुई: "+e.message,true)}}
+window.saveTheme=async()=>{try{await setDoc(doc(db,"settings","theme"),{style:$("themeStyle").value,updatedAt:new Date()},{merge:true});status("themeMsg","थीम सेव हो गई")}catch(e){status("themeMsg",e.message,true)}};
+window.saveNotice=async()=>{const title=$("noticeTitle").value.trim(),text=$("noticeText").value.trim();try{status("noticeMsg","नोटिस सेव हो रहा है...");const translations=await translateFields({title,text});await setDoc(doc(db,"settings","notice"),{active:$("noticeActive").checked,title,text,translations,effect:cleanEffect($("noticeEffect").value),emoji:$("noticeEmoji").value.trim()||"📢",updatedAt:new Date()},{merge:true});status("noticeMsg","नोटिस सेव हो गया और अनुवाद तैयार हैं")}catch(e){status("noticeMsg","नोटिस सेव नहीं हुआ: "+e.message,true)}};
+window.saveMembership=async()=>{try{let type=$("memberContactType").value,contact=$("memberContact").value.trim();if(contact){if(type==="whatsapp"){contact=contact.replace(/\D/g,"");if(contact.length<10||contact.length>15)throw Error("WhatsApp नंबर देश के कोड सहित डालें")}else{contact=safeUrl(contact);if(contact==="#"||!/^https:\/\/(t\.me|telegram\.me)\//i.test(contact))throw Error("सही Telegram t.me लिंक डालें")}}const title=$("memberTitle").value.trim(),description=$("memberDescription").value.trim(),buttonText=$("memberButton").value.trim()||"मेंबरशिप के लिए संपर्क करें";status("memberMsg","मेंबरशिप का अनुवाद हो रहा है...");const translations=await translateFields({title,description,buttonText});await setDoc(doc(db,"settings","membership"),{active:$("memberActive").checked,title,description,buttonText,translations,style:cleanStyle($("memberStyle").value),textColor:$("memberTextColor").value,contactType:type,contact,updatedAt:new Date()},{merge:true});status("memberMsg","मेंबरशिप सेव हो गई")}catch(e){status("memberMsg",e.message,true)}};
+window.clearNotice=async()=>{if(!await confirmBox("नोटिस डिलीट करें?","नोटिस वेबसाइट से पूरी तरह हट जाएगा।"))return;try{await deleteDoc(doc(db,"settings","notice"));$("noticeActive").checked=false;$("noticeTitle").value="";$("noticeText").value="";$("noticeEmoji").value="📢";status("noticeMsg","नोटिस डिलीट हो गया")}catch(e){status("noticeMsg",e.message,true)}};
+window.clearMembership=async()=>{if(!await confirmBox("मेंबरशिप डिलीट करें?","मेंबरशिप का टेक्स्ट और संपर्क जानकारी वेबसाइट से हट जाएगी।"))return;try{await deleteDoc(doc(db,"settings","membership"));$("memberActive").checked=false;$("memberTitle").value="";$("memberDescription").value="";$("memberButton").value="";$("memberContact").value="";status("memberMsg","मेंबरशिप डिलीट हो गई")}catch(e){status("memberMsg",e.message,true)}};
+window.clearAds=async()=>{if(!await confirmBox("विज्ञापन डिलीट करें?","विज्ञापन वेबसाइट से पूरी तरह हट जाएगा।"))return;try{await deleteDoc(doc(db,"settings","ads"));$("adMarket").value="";$("adTitle").value="";$("adDescription").value="";$("adButton").value="";$("adLink").value="";$("adFile").value="";$("removeAdImage").checked=false;adImage="";status("adsMsg","विज्ञापन डिलीट हो गया")}catch(e){status("adsMsg",e.message,true)}};
+window.saveLinks=async()=>{const links={whatsapp:$("waLink").value.trim(),instagram:$("igLink").value.trim(),telegram:$("tgLink").value.trim(),youtube:$("ytLink").value.trim()};for(const value of Object.values(links)){if(value&&safeUrl(value)==="#")return status("linksMsg","सभी लिंक सही URL होने चाहिए",true)}try{await setDoc(doc(db,"settings","links"),{...links,updatedAt:new Date()},{merge:true});status("linksMsg","सोशल लिंक सेव हो गए")}catch(e){status("linksMsg",e.message,true)}};
+window.saveAds=async()=>{try{let image=adImage;if($("removeAdImage").checked)image="";if($("adFile").files[0])image=await uploadImage($("adFile").files[0]);const marketName=$("adMarket").value.trim(),title=$("adTitle").value.trim(),description=$("adDescription").value.trim(),buttonText=$("adButton").value.trim()||"अभी देखें",link=$("adLink").value.trim();if(link&&safeUrl(link)==="#")throw Error("सही विज्ञापन URL डालें");status("adsMsg","विज्ञापन का अनुवाद हो रहा है...");const translations=await translateFields({title,description,buttonText});await setDoc(doc(db,"settings","ads"),{marketName,title,description,buttonText,link,image,translations,style:cleanStyle($("adStyle").value),updatedAt:new Date()},{merge:true});adImage=image;$("adFile").value="";$("removeAdImage").checked=false;status("adsMsg","विज्ञापन सेव हो गया")}catch(e){status("adsMsg",e.message,true)}};
+window.loadAdminMarkets=()=>loadMarkets();
+window.addMarket=async()=>{const name=$("marketName").value.trim().toUpperCase();if(!name)return status("marketMsg","मार्केट नाम लिखें",true);try{const snap=await getDocs(collection(db,"markets"));const maxOrder=snap.docs.reduce((m,x)=>Math.max(m,Number(x.data().order)||0),0);const duplicate=snap.docs.some(x=>String(x.data().name||"").trim().toUpperCase()===name);if(duplicate)return status("marketMsg","यह मार्केट पहले से मौजूद है",true);await addDoc(collection(db,"markets"),{name,icon:$("marketIcon").value.trim()||"⭐",order:maxOrder+1});$("marketName").value="";status("marketMsg","मार्केट सूची के सबसे नीचे जोड़ दिया गया");await loadMarkets();status("marketMsg","मार्केट सफलतापूर्वक जोड़ दिया गया ✓")}catch(e){status("marketMsg","मार्केट नहीं जुड़ा: "+e.message,true)}};
+async function moveMarket(id,delta){try{const snap=await getDocs(collection(db,"markets"));const docs=snap.docs.map(x=>({id:x.id,data:x.data()}));const firstOrder=["SRIDEVI DAY","TIME BAZAR","MILAN DAY","KALYAN DAY","SRIDEVI NIGHT","MILAN NIGHT","RAJDHANI NIGHT","MAIN BAZAR"];docs.sort((a,b)=>{const ao=Number(a.data.order),bo=Number(b.data.order);const ah=Number.isFinite(ao)&&a.data.order!==undefined,bh=Number.isFinite(bo)&&b.data.order!==undefined;if(ah&&bh)return ao-bo;if(ah!==bh)return ah?-1:1;const ai=firstOrder.indexOf(String(a.data.name||"").toUpperCase()),bi=firstOrder.indexOf(String(b.data.name||"").toUpperCase());return (ai<0?999:ai)-(bi<0?999:bi)||String(a.data.name||"").localeCompare(String(b.data.name||""))});const i=docs.findIndex(x=>x.id===id),j=i+delta;if(i<0||j<0||j>=docs.length)return;[docs[i],docs[j]]=[docs[j],docs[i]];await Promise.all(docs.map((x,index)=>updateDoc(doc(db,"markets",x.id),{order:index+1})));status("marketMsg","मार्केट का क्रम सेव हो गया");await loadMarkets()}catch(e){status("marketMsg","क्रम सेव नहीं हुआ: "+e.message,true)}}
+async function loadMarkets(){
+ try{
+  const snap=await getDocs(collection(db,"markets"));
+  const markets=snap.docs.map(s=>({id:s.id,data:s.data()}));
+  const firstOrder=["SRIDEVI DAY","TIME BAZAR","MILAN DAY","KALYAN DAY","SRIDEVI NIGHT","MILAN NIGHT","RAJDHANI NIGHT","MAIN BAZAR"];
+  markets.sort((a,b)=>{
+   const ao=Number(a.data.order),bo=Number(b.data.order);
+   const ah=Number.isFinite(ao)&&a.data.order!==undefined,bh=Number.isFinite(bo)&&b.data.order!==undefined;
+   if(ah&&bh)return ao-bo;if(ah!==bh)return ah?-1:1;
+   const ai=firstOrder.indexOf(String(a.data.name||"").toUpperCase()),bi=firstOrder.indexOf(String(b.data.name||"").toUpperCase());
+   return (ai<0?999:ai)-(bi<0?999:bi)||String(a.data.name||"").localeCompare(String(b.data.name||""));
+  });
+  passingMarketNames=markets.map(x=>String(x.data.name||"").trim()).filter(Boolean);
+  const postSelect=$("postMarket"),conSelect=$("conMarket");
+  const postPrevious=postSelect.value,conPrevious=conSelect.value;
+  $("marketList").replaceChildren();
+  postSelect.replaceChildren(new Option("मार्केट चुनें",""));
+  conSelect.replaceChildren(new Option("मार्केट चुनें",""));
+  markets.forEach(({id,data:d},index)=>{
+   const value=slug(d.name);
+   postSelect.add(new Option(d.name,value));
+   conSelect.add(new Option(d.name,value));
+   const item=document.createElement("div");item.className="item";
+   const title=document.createElement("b");title.textContent=(d.icon||"⭐")+" "+d.name+" • क्रम "+(index+1);
+   const up=document.createElement("button");up.className="btn soft";up.textContent="↑ ऊपर";up.disabled=index===0;up.onclick=()=>moveMarket(id,-1);
+   const down=document.createElement("button");down.className="btn soft";down.textContent="↓ नीचे";down.disabled=index===markets.length-1;down.onclick=()=>moveMarket(id,1);
+   const del=document.createElement("button");del.className="btn red";del.textContent="डिलीट";
+   del.onclick=async()=>{if(!await confirmBox("मार्केट हटाएँ?",d.name+" मार्केट हटाना है?"))return;try{await deleteDoc(doc(db,"markets",id));await loadMarkets();status("marketMsg","मार्केट हटा दिया गया")}catch(e){status("marketMsg","मार्केट नहीं हटा: "+e.message,true)}};
+   item.append(title,up,down,del);$("marketList").append(item);
+  });
+  if(!markets.length){
+   $("marketList").textContent="अभी कोई मार्केट नहीं है। ऊपर मार्केट नाम लिखकर मार्केट जोड़ें।";
+   postSelect.add(new Option("पहले मार्केट जोड़ें",""));conSelect.add(new Option("पहले मार्केट जोड़ें",""));
+  }
+  if([...postSelect.options].some(o=>o.value===postPrevious))postSelect.value=postPrevious;
+  if([...conSelect.options].some(o=>o.value===conPrevious))conSelect.value=conPrevious;
+  status("marketMsg",markets.length+" मार्केट लोड हो गए");
+  $("connectionStatus").textContent=markets.length+" मार्केट लोड • पोस्ट और ड्रॉपडाउन अपडेट";
+  await loadPosts();
+  await loadRelated();
+ }catch(e){
+  console.error("Market loading failed:",e);
+  status("marketMsg","मार्केट लोड नहीं हुए: "+e.message,true);
+  $("connectionStatus").textContent="मार्केट लोडिंग Error: "+e.message;
+  $("marketList").textContent="मार्केट लोड नहीं हुए: "+e.message;
+  $("postMarket").replaceChildren(new Option("मार्केट लोड नहीं हुए",""));
+  $("conMarket").replaceChildren(new Option("मार्केट लोड नहीं हुए",""));
+ }
+}
+window.savePost=async()=>{const market=$("postMarket").value,text=$("postText").value.trim(),id=$("editId").value;if(!market||!text)return status("postMsg","मार्केट चुनें और पोस्ट लिखें",true);const btn=$("postSave");btn.disabled=true;btn.textContent="प्रकाशित हो रहा है...";try{let image=postImage;if($("removePostImage").checked)image="";if($("postFile").files[0])image=await uploadImage($("postFile").files[0]);status("postMsg","पोस्ट सेव हो रही है...");let translations={};try{translations={en:await translateText(text,"en"),te:await translateText(text,"te"),mr:await translateText(text,"mr"),gu:await translateText(text,"gu")}}catch(translationError){console.warn("Translation skipped; saving original post:",translationError);translations={en:text,te:text,mr:text,gu:text}}const data={market,text,translations,color:$("postColor").value,backgroundColor:pastelColor($("postBgColor").value),imageUrl:image};if(id){await updateDoc(doc(db,"posts",id),data);status("postMsg","पोस्ट अपडेट हो गई")}else{await addDoc(collection(db,"posts"),{...data,timestamp:new Date(),views:0,likes:0,isCongrats:false});status("postMsg","पोस्ट सफलतापूर्वक प्रकाशित हो गई 🎉")}resetPost();await loadPosts();await loadRelated()}catch(e){status("postMsg","पोस्ट सेव नहीं हुई: "+e.message,true)}finally{btn.disabled=false;btn.textContent=$("editId").value?"पोस्ट अपडेट करें":"पोस्ट प्रकाशित करें"}};
+window.resetPost=()=>{$("editId").value="";$("postText").value="";$("postFile").value="";$("postColor").value="#304b41";$("postBgColor").value="#cdb8ff";$("removePostImage").checked=false;$("postPreview").replaceChildren();postImage="";$("postSave").textContent="पोस्ट प्रकाशित करें";$("cancelEdit").classList.add("hidden")};
+window.editPost=async id=>{try{const s=await getDoc(doc(db,"posts",id));if(!s.exists())return;const d=s.data();$("editId").value=id;$("postMarket").value=d.market;$("postText").value=d.text||"";$("postColor").value=d.color||"#304b41";$("postBgColor").value=d.backgroundColor||"#cdb8ff";postImage=d.imageUrl||"";$("postPreview").replaceChildren();if(postImage){const im=document.createElement("img");im.src=postImage;im.className="preview-img";$("postPreview").append(im)}$("postSave").textContent="पोस्ट अपडेट करें";$("cancelEdit").classList.remove("hidden");$("posts").scrollIntoView({behavior:"smooth"})}catch(e){status("postMsg",e.message,true)}};
+async function loadPosts(){
+ const list=$("postList");list.replaceChildren();
+ try{
+  const snap=await getDocs(collection(db,"posts"));
+  const docs=snap.docs.filter(s=>!s.data().isCongrats).sort((a,b)=>{
+   const ta=a.data().timestamp?.toMillis?.()??(a.data().timestamp instanceof Date?a.data().timestamp.getTime():0);
+   const tb=b.data().timestamp?.toMillis?.()??(b.data().timestamp instanceof Date?b.data().timestamp.getTime():0);
+   return tb-ta;
+  });
+  if(!docs.length){list.textContent="अभी कोई पोस्ट नहीं है";return}
+  docs.forEach(s=>{
+   const d=s.data(),item=document.createElement("div");item.className="item";
+   const t=document.createElement("b");t.textContent=(d.marketName||d.market||"मार्केट")+" • "+(d.text||"").slice(0,160);
+   const detail=document.createElement("small");detail.textContent="पोस्ट ID: "+s.id;
+   const actions=document.createElement("div");actions.className="actions";
+   const edit=document.createElement("button");edit.className="btn purple";edit.type="button";edit.textContent="एडिट";edit.onclick=()=>window.editPost(s.id);
+   const del=document.createElement("button");del.className="btn red";del.type="button";del.textContent="पोस्ट डिलीट करें";del.onclick=()=>window.deletePost(s.id);
+   actions.append(edit,del);item.append(t,detail,actions);list.append(item);
+  });
+  status("postMsg",docs.length+" पोस्ट लोड हो गईं");
+ }catch(e){console.error("Post list failed:",e);list.textContent="पोस्ट लोड नहीं हुई: "+e.message;status("postMsg","पोस्ट लोड नहीं हुई: "+e.message,true)}
+}
+window.deletePost=async function(id){
+ if(!await confirmBox("पोस्ट डिलीट करें?","इस पोस्ट के कमेंट, एडमिन रिप्लाई, संबंधित बधाई संदेश और लिंक किए गए पासिंग रिकॉर्ड भी हटेंगे।"))return;
+ try{
+  status("postMsg","पोस्ट और उससे जुड़ा डेटा हटाया जा रहा है...");
+  const [allComments,allPosts,allPassing]=await Promise.all([
+   getDocs(collection(db,"comments")),getDocs(collection(db,"posts")),getDocs(collection(db,"passingRecords"))
+  ]);
+  const refs=[doc(db,"posts",id)];
+  allComments.docs.filter(s=>String(s.data().postId||s.data().postID||"")===id).forEach(s=>refs.push(doc(db,"comments",s.id)));
+  allPosts.docs.filter(s=>s.id!==id&&String(s.data().relatedPostId||"")===id).forEach(s=>refs.push(doc(db,"posts",s.id)));
+  allPassing.docs.filter(s=>String(s.data().postId||"")===id).forEach(s=>refs.push(doc(db,"passingRecords",s.id)));
+  for(let i=0;i<refs.length;i+=450){const batch=writeBatch(db);refs.slice(i,i+450).forEach(ref=>batch.delete(ref));await batch.commit()}
+  await Promise.all([loadPosts(),loadRelated(),loadCongrats(),loadPassingRecords(),window.loadComments()]);
+  status("postMsg","पोस्ट और उससे जुड़े कमेंट, बधाई व पासिंग रिकॉर्ड हटा दिए गए ✓");
+ }catch(e){console.error("Cascade delete failed:",e);status("postMsg","डिलीट नहीं हुआ: "+e.message,true)}
+};
+async function loadRelated(){
+ const market=$("conMarket").value,sel=$("relatedPost");
+ sel.replaceChildren(new Option("पोस्ट चुनें",""));
+ if(!market){sel.add(new Option("पहले मार्केट चुनें",""));return}
+ try{
+  const snap=await getDocs(query(collection(db,"posts"),where("market","==",market)));
+  const posts=snap.docs.filter(s=>!s.data().isCongrats);
+  posts.forEach(s=>sel.add(new Option((s.data().text||"").replace(/\\s+/g," ").slice(0,90)||"पोस्ट",s.id)));
+  if(!posts.length)sel.add(new Option("इस मार्केट की कोई पोस्ट नहीं है",""));
+  status("conMsg",posts.length+" संबंधित पोस्ट मिलीं");
+ }catch(e){
+  console.error("Related posts load failed:",e);
+  sel.replaceChildren(new Option("पोस्ट लोड नहीं हुई",""));
+  status("conMsg","संबंधित पोस्ट लोड नहीं हुई: "+e.message,true);
+ }
+}
+$("conMarket").addEventListener("change",loadRelated);
+window.saveCongrats=async()=>{const market=$("conMarket").value,text=$("conText").value.trim(),relatedPostId=$("relatedPost").value;if(!market||!text||!relatedPostId)return status("conMsg","मार्केट, संबंधित पोस्ट और संदेश भरें",true);const btn=$("conSave");btn.disabled=true;btn.textContent="प्रकाशित हो रहा है...";try{status("conMsg","बधाई संदेश का अनुवाद हो रहा है...");const translations={en:await translateText(text,"en"),te:await translateText(text,"te"),mr:await translateText(text,"mr"),gu:await translateText(text,"gu")};let marketName=market.toUpperCase();const marketSnap=await getDocs(query(collection(db,"markets"),where("name","==",marketName)));if(!marketSnap.empty)marketName=marketSnap.docs[0].data().name;await addDoc(collection(db,"posts"),{market,marketName,text,translations,timestamp:new Date(),isCongrats:true,relatedPostId:relatedPostId||"",effect:cleanEffect($("conEffect").value),celebration:$("conCelebration").value||"flowers",color:$("conColor").value,style:cleanStyle($("conStyle").value)});$("conText").value="";status("conMsg","बधाई संदेश प्रकाशित हो गया 🎉");await loadCongrats()}catch(e){status("conMsg","बधाई सेव नहीं हुई: "+e.message,true)}finally{btn.disabled=false;btn.textContent="बधाई प्रकाशित करें"}};
+async function loadCongrats(){
+ const list=$("conList");list.replaceChildren();
+ try{
+  const snap=await getDocs(query(collection(db,"posts"),where("isCongrats","==",true)));
+  const docs=snap.docs.slice().sort((a,b)=>{
+   const val=x=>x.data().timestamp?.toMillis?.()??(x.data().timestamp instanceof Date?x.data().timestamp.getTime():0);
+   return val(b)-val(a);
+  });
+  docs.forEach(s=>{
+   const d=s.data(),item=document.createElement("div");item.className="item";
+   const t=document.createElement("b");t.textContent=(d.marketName||d.market||"मार्केट")+" • "+(d.emoji||"🎉")+" "+(d.text||"बधाई संदेश");
+   const detail=document.createElement("small");detail.textContent="इफेक्ट: "+(d.effect||"none")+" | स्टाइल: "+(d.style||"classic")+(d.relatedPostId?" | पोस्ट ID: "+d.relatedPostId:"");
+   const del=document.createElement("button");del.className="btn red";del.type="button";del.textContent="बधाई डिलीट करें";
+   del.onclick=async()=>{
+    if(!await confirmBox("बधाई हटाएँ?","यह बधाई संदेश हट जाएगा।"))return;
+    try{await deleteDoc(doc(db,"posts",s.id));await loadCongrats();status("conMsg","बधाई संदेश हटा दिया गया")}
+    catch(e){status("conMsg","बधाई नहीं हटी: "+e.message,true)}
+   };
+   item.append(t,detail,del);list.append(item);
+  });
+  if(!docs.length)list.textContent="अभी कोई बधाई संदेश नहीं है";
+  status("conMsg",docs.length+" बधाई संदेश लोड हो गए");
+ }catch(e){
+  console.error("Congratulations load failed:",e);
+  list.textContent="बधाई संदेश लोड नहीं हुए: "+e.message;
+  status("conMsg","बधाई संदेश लोड नहीं हुए: "+e.message,true);
+ }
+}
+function localDateValue(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function parsePassingBulkLines(raw){
+ const lines=raw.split(/\r?\n/).map((text,index)=>({text:text.trim(),line:index+1})).filter(x=>x.text);
+ const known=passingMarketNames.slice().sort((a,b)=>b.length-a.length);
+ const parsed=[],errors=[];
+ for(const row of lines){
+  const upper=row.text.toLocaleUpperCase();
+  const marketName=known.find(name=>{
+   const n=name.toLocaleUpperCase();
+   return upper.startsWith(n+":")||upper.startsWith(n+" -")||upper.startsWith(n+" –")||upper.startsWith(n+" —")||upper.startsWith(n+" |");
+  });
+  if(!marketName){errors.push("लाइन "+row.line+": मार्केट का नाम सही नहीं है");continue}
+  let rest=row.text.slice(marketName.length).replace(/^\s*[:|–—-]\s*/,"").trim();
+  if(!rest){errors.push("लाइन "+row.line+": रिजल्ट खाली है");continue}
+  let type="Passing";
+  const typeMatch=rest.match(/^(Open|Close|Jodi|Panel)\s*[-:|]\s*(.*)$/i);
+  if(typeMatch){type=typeMatch[1][0].toUpperCase()+typeMatch[1].slice(1).toLowerCase();rest=typeMatch[2].trim()}
+  if(!rest){errors.push("लाइन "+row.line+": रिजल्ट खाली है");continue}
+  parsed.push({market:slug(marketName),marketName,type,result:rest,line:row.line});
+ }
+ return {parsed,errors,total:lines.length};
+}
+window.savePassingRecord=async()=>{
+ const raw=$("passingBulkText").value.trim(),date=$("passingDate").value;
+ if(!raw)return status("passingMsg","पहले रिकॉर्ड लाइन-दर-लाइन लिखें",true);
+ if(!date)return status("passingMsg","दिनांक चुनें",true);
+ if(!passingMarketNames.length)return status("passingMsg","मार्केट सूची लोड नहीं हुई। पहले मार्केट सेक्शन में मार्केट जोड़ें ।",true);
+ const result=parsePassingBulkLines(raw);
+ if(result.errors.length){status("passingMsg",result.errors.join(" • "),true);return}
+ if(!result.parsed.length)return status("passingMsg","कोई सही रिकॉर्ड नहीं मिला",true);
+ const btn=$("passingSave");btn.disabled=true;btn.textContent="रिकॉर्ड सेव हो रहे हैं...";
+ try{
+  const time=$("passingTime").value||new Date().toTimeString().slice(0,5);
+  for(let i=0;i<result.parsed.length;i+=450){const batch=writeBatch(db);result.parsed.slice(i,i+450).forEach(r=>batch.set(doc(collection(db,"passingRecords")),{market:r.market,marketName:r.marketName,type:r.type,date,time,result:r.result,createdAt:new Date(),entryMode:"bulk"}));await batch.commit()}
+  $("passingBulkText").value="";
+  status("passingMsg",result.parsed.length+" पासिंग रिकॉर्ड सफलतापूर्वक सेव हो गए ✓");
+  await loadPassingRecords();
+ }catch(e){status("passingMsg","रिकॉर्ड सेव नहीं हुए: "+e.message,true)}
+ finally{btn.disabled=false;btn.textContent="सभी पासिंग रिकॉर्ड सेव करें"}
+};
+$("fillPassingExample").addEventListener("click",()=>{
+ if(!passingMarketNames.length){status("passingMsg","पहले मार्केट जोड़ें और फिर उदाहरण भरें",true);return}
+ const n=passingMarketNames;
+ const rows=[`${n[0]}: Open - 45`,...(n[1]?[`${n[1]}: Jodi - 12-34`]:[]),...(n[2]?[`${n[2]}: Panel - 123-456`]:[]),...(n[3]?[`${n[3]}: Close - 78`]:[])];
+ $("passingBulkText").value=rows.join("\n");
+});
+async function loadPassingRecords(){try{const snap=await getDocs(collection(db,"passingRecords"));const docs=snap.docs.map(s=>({id:s.id,data:s.data()})).sort((a,b)=>String(b.data.date||"").localeCompare(String(a.data.date||"")));$("passingList").replaceChildren();docs.forEach(({id,data:d})=>{const item=document.createElement("div");item.className="item";const title=document.createElement("b");title.textContent=`${d.marketName||d.market||"मार्केट"} • ${d.type||"Guess"}: ${d.result||""}`;const detail=document.createElement("small");detail.textContent="दिनांक: "+(d.date||"—")+(d.time?" • समय: "+d.time:"");const del=document.createElement("button");del.className="btn red";del.textContent="डिलीट";del.onclick=async()=>{if(!await confirmBox("रिकॉर्ड हटाएँ?","यह पासिंग रिकॉर्ड वेबसाइट से भी हट जाएगा।"))return;try{await deleteDoc(doc(db,"passingRecords",id));await loadPassingRecords();status("passingMsg","रिकॉर्ड हटा दिया गया")}catch(e){status("passingMsg",e.message,true)}};item.append(title,detail,del);$("passingList").append(item)});if(!docs.length)$("passingList").textContent="अभी कोई पासिंग रिकॉर्ड नहीं है"}catch(e){status("passingMsg","रिकॉर्ड लोड नहीं हुए: "+e.message,true)}}
+window.loadComments=async()=>{
+ status("commentMsg","कमेंट लोड हो रहे हैं...");
+ try{
+  const snap=await getDocs(collection(db,"comments"));
+  const docs=snap.docs.slice().sort((a,b)=>{
+   const val=x=>x.data().timestamp?.toMillis?.()??(x.data().timestamp instanceof Date?x.data().timestamp.getTime():0);
+   return val(b)-val(a);
+  });
+  const postIds=[...new Set(docs.map(s=>s.data().postId||s.data().postID).filter(Boolean))],postMap=new Map();
+  await Promise.all(postIds.map(async id=>{try{const p=await getDoc(doc(db,"posts",id));if(p.exists())postMap.set(id,p.data())}catch(e){console.warn("Post lookup:",e)}}));
+  const list=$("commentList");list.replaceChildren();
+  docs.forEach(s=>{
+   const d=s.data(),item=document.createElement("div");item.className="item";
+   const post=postMap.get(d.postId||d.postID);
+   const postTitle=document.createElement("small");postTitle.textContent=post?"पोस्ट: "+(post.marketName||post.market||"")+" • "+(post.text||"").slice(0,120):"पोस्ट: मूल पोस्ट उपलब्ध नहीं";
+   const title=document.createElement("b");title.textContent=(d.name||"यूज़र")+": "+(d.comment||"");
+   const input=document.createElement("textarea");input.rows=2;input.placeholder="अपना जवाब लिखें";input.value=d.reply||"";
+   const replyStatus=document.createElement("div");replyStatus.className="status";
+   const actions=document.createElement("div");actions.className="actions";
+   const save=document.createElement("button");save.className="btn";save.type="button";save.textContent="रिप्लाई सेव करें";
+   save.onclick=async()=>{const reply=input.value.trim();if(!reply)return status("commentMsg","पहले रिप्लाई लिखें",true);save.disabled=true;try{await updateDoc(doc(db,"comments",s.id),{reply,replyTimestamp:new Date()});replyStatus.textContent="रिप्लाई सेव हो गया ✓";replyStatus.style.color="#258360";status("commentMsg","रिप्लाई सेव हो गया")}catch(e){replyStatus.textContent="सेव नहीं हुआ: "+e.message;replyStatus.style.color="#c94e5d";status("commentMsg","रिप्लाई सेव नहीं हुआ: "+e.message,true)}finally{save.disabled=false}};
+   const del=document.createElement("button");del.className="btn red";del.type="button";del.textContent="कमेंट डिलीट करें";
+   del.onclick=async()=>{if(!await confirmBox("कमेंट हटाएँ?","यह कमेंट और उसका एडमिन रिप्लाई हट जाएगा।"))return;try{await deleteDoc(doc(db,"comments",s.id));await window.loadComments();status("commentMsg","कमेंट हटा दिया गया")}catch(e){status("commentMsg","कमेंट नहीं हटा: "+e.message,true)}};
+   actions.append(save,del);item.append(postTitle,title,input,actions,replyStatus);list.append(item);
+  });
+  if(!docs.length)list.textContent="अभी कोई कमेंट नहीं है";
+  status("commentMsg",docs.length+" कमेंट लोड हो गए");
+ }catch(e){console.error("Comments load failed:",e);status("commentMsg","कमेंट लोड नहीं हुए: "+e.message,true);$("commentList").textContent="कमेंट लोड नहीं हुए: "+e.message}
+};
+window.saveDp=async()=>{const btn=document.querySelector('#dp button[onclick="saveDp()"]');if(btn)btn.disabled=true;try{const file=$("dpFile").files[0];if(!file)throw Error("पहले फोटो चुनें");const imageUrl=await uploadImage(file);await setDoc(doc(db,"settings","dp"),{imageUrl,updatedAt:new Date()},{merge:true});$("dpFile").value="";$("dpAdminPreview").src=imageUrl;status("dpMsg","वेबसाइट DP अपडेट हो गई")}catch(e){status("dpMsg",e.message,true)}finally{if(btn)btn.disabled=false}};
+$("dpFile").addEventListener("change",()=>{const file=$("dpFile").files[0];if(!file)return;const url=URL.createObjectURL(file);$("dpAdminPreview").src=url});
+window.loadAdminPosts=()=>loadPosts();
+window.loadAdminPassing=()=>loadPassingRecords();
+window.loadAdminCongrats=()=>loadCongrats();
+$("passingDate").value=localDateValue();$("passingTime").value=new Date().toTimeString().slice(0,5);
+
+let adminStartupDone=false;
+$("adminLoginCard").addEventListener("submit",async(event)=>{
+ event.preventDefault();
+ const email=$("adminEmail").value.trim(),password=$("adminPassword").value;
+ const button=$("adminLoginButton");
+ button.disabled=true;$("adminLoginStatus").textContent="लॉगिन जाँचा जा रहा है...";
+ try{await signInWithEmailAndPassword(auth,email,password);}
+ catch(error){$("adminLoginStatus").textContent="लॉगिन नहीं हुआ: "+(error.code||error.message);}
+ finally{button.disabled=false;}
+});
+$("adminLogout").addEventListener("click",async()=>{
+ try{await signOut(auth);adminStartupDone=false;$("connectionStatus").textContent="आप लॉगआउट हो गए हैं।";}
+ catch(error){$("connectionStatus").textContent="Logout नहीं हुआ: "+error.message;}
+});
+onAuthStateChanged(auth,async(user)=>{
+ document.body.classList.remove("admin-authenticated");
+ if(!user){$("adminLoginStatus").textContent="Admin Email और Password से लॉगिन करें।";$("connectionStatus").textContent="Admin Login आवश्यक है";return;}
+ try{
+  const adminDoc=await getDoc(doc(db,"admins",user.uid));
+  if(!adminDoc.exists()||adminDoc.data().role!=="admin"){
+   await signOut(auth);
+   $("adminLoginStatus").textContent="इस अकाउंट को Admin अनुमति नहीं मिली है।";
+   return;
+  }
+  document.body.classList.add("admin-authenticated");
+  $("connectionStatus").textContent="Admin सत्यापित • डेटा लोड हो रहा है...";
+  if(adminStartupDone)return;
+  adminStartupDone=true;
+  const startupResults=await Promise.allSettled([loadSettings(),loadMarkets(),loadPassingRecords(),loadCongrats(),window.loadComments()]);
+  const startupFailed=startupResults.some(x=>x.status==="rejected");
+  $("connectionStatus").textContent=startupFailed
+   ? "कुछ डेटा लोड नहीं हुआ। नीचे संबंधित सेक्शन का Error देखें।"
+   : "Admin सुरक्षित रूप से लॉगिन • सभी उपलब्ध डेटा लोड हो गया";
+ }catch(error){
+  $("adminLoginStatus").textContent="Admin सत्यापन नहीं हो पाया: "+error.message;
+  $("connectionStatus").textContent="Admin सत्यापन विफल";
+  await signOut(auth);
+ }
+});
+document.querySelectorAll(".post-palette button").forEach(button=>button.addEventListener("click",()=>{$("postColor").value=button.dataset.text;$("postBgColor").value=button.dataset.bg;}));
+</script></body></html>
